@@ -1,0 +1,39 @@
+Credits
+
+This file specifies assets used in Complex Chemistry from other sources.
+
+---------------------------------------------------------------------------------------------------
+
+Entity, resources, technology, icon and animation for:
+- electrochemical-furnace
+- aluminium-ore
+- molten-aluminium
+- titanium-ore
+- molten-titanium
+- sodium-hydroxide-neutralization
+
+Creators: [Wube Software](https://www.factorio.com/)
+Source: [factorio_0.16.51](https://www.factorio.com/)
+License: [Wube's EULA](https://www.factorio.com/terms-of-service)
+Changes: Yes. Graphics combined, recolored, resized and rearranged.
+
+---------------------------------------------------------------------------------------------------
+
+Icon for:
+- crushed-aluminium
+- crushed-titanium
+
+Creators: [SafTheLamb](https://github.com/SafTheLamb)
+Source: [Crushing Industry](https://mods.factorio.com/mod/crushing-industry)
+License: [GNU LGPLv3](https://opensource.org/licenses/lgpl-3.0)
+Changes: Yes. Icon recolored.
+
+---------------------------------------------------------------------------------------------------
+
+My personal thanks to:
+- The entire Wube team for this wonderful game called Factorio.
+- Malcolm Riley for generously providing blender tutorials (https://github.com/malcolmriley/unused-renders/wiki).
+- Snouz for the centralized graphics catalog, that made my life much easier (https://github.com/snouz/factorio_free_graphics_for_modders).
+- SafTheLamb for Crushing Industry and general help.
+- Factorio Modding Community.
+

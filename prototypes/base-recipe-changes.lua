@@ -1,0 +1,76 @@
+local frep = require("__fdsl__.lib.recipe")
+
+-- Iron → Tin | 2 → 1
+-- Steel → Aluminium plate | 1 → 2
+-- Iron → Aluminium plate | 5 → 2
+-- Gear → Aluminium plate | 5 → 4
+-- Copper → Lead | 2 → 1
+-- Copper → Titanium | 5 → 1
+
+--frep.add_ingredient("", {type="item", name="", amount=})
+
+-- LOGISTICS
+-- Roboport: 45 Steel → 30 Steel + 30 Aluminium
+frep.scale_ingredient("roboport", "steel-plate", {amount=2/3})
+frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=30})
+
+-- PRODUCTION
+-- Solar panel: 5 Steel plate → 10 Aluminium plate
+frep.replace_ingredient("solar-panel", "steel-plate", {type="item", name="cc-aluminium-plate", amount=10})
+-- Heat pipe: 10 Steel plate → 20 Aluminium plate
+frep.replace_ingredient("heat-pipe", "steel-plate", {type="item", name="cc-aluminium-plate", amount=20})
+-- Heat exchanger: + 10 Aluminium plate
+frep.add_ingredient("heat-exchanger", {type="item", name="cc-aluminium-plate", amount=10})
+-- Steam turbine: + 20 Aluminium plate
+frep.add_ingredient("steam-turbine", {type="item", name="cc-aluminium-plate", amount=20})
+
+-- Rocket silo: 1000 Steel → 500 Steel + 500 Aluminium + 100 Titanium
+frep.scale_ingredient("rocket-silo", "steel-plate", {amount=1/2})
+frep.add_ingredient("rocket-silo", {type="item", name="cc-aluminium-plate", amount=500})
+frep.add_ingredient("rocket-silo", {type="item", name="cc-titanium-plate", amount=100})
+-- Cargo landing Pad: + 25 Aluminium + 10 Titanium
+frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-aluminium-plate", amount=25})
+frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-titanium-plate", amount=10})
+
+-- INTERMEDIATE
+frep.replace_ingredient("battery", "iron-plate", {type="item", name="cc-aluminium-plate", amount=1})
+frep.replace_ingredient("flying-robot-frame", "steel-plate", {type="item", name="cc-aluminium-plate", amount=2})
+frep.replace_ingredient("low-density-structure", "steel-plate", {type="item", name="cc-aluminium-plate", amount=4})
+frep.replace_ingredient("low-density-structure", "copper-plate", {type="item", name="cc-titanium-plate", amount=4})
+
+-- CHEMICALS
+frep.replace_ingredient("heavy-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
+frep.replace_ingredient("light-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
+frep.replace_ingredient("sulfur", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
+frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=5})
+
+-- ==========
+--    MODS
+-- ==========
+-- BASIC CHEMISTRY
+if mods["basic-chemistry"] then
+	frep.replace_ingredient("bc-petroleum-gas-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
+end
+
+-- SPACE AGE
+if mods["space-age"] then
+	-- Space platform foundation: 20 Steel + 20 CopperWire → 10 Steel + 10 Aluminium + 2 Titanium + 10 CopperWire
+	frep.scale_ingredient("space-platform-foundation", "steel-plate", {amount=1/2})
+	frep.scale_ingredient("space-platform-foundation", "copper-cable", {amount=1/2})
+	frep.add_ingredient("space-platform-foundation", {type="item", name="cc-aluminium-plate", amount=10})
+	frep.add_ingredient("space-platform-foundation", {type="item", name="cc-titanium-plate", amount=2})
+	-- Space platform starter pack: 20 Steel → 10 Steel + 20 Aluminium
+	frep.scale_ingredient("space-platform-starter-pack", "steel-plate", {amount=1/2})
+	frep.add_ingredient("space-platform-starter-pack", {type="item", name="cc-aluminium-plate", amount=20})
+	-- Cargo bay: 20 Steel → 20 Aluminium + 5 Titanium
+	frep.remove_ingredient("cargo-bay", "steel-plate")
+	frep.add_ingredient("cargo-bay", {type="item", name="cc-aluminium-plate", amount=20})
+	frep.add_ingredient("cargo-bay", {type="item", name="cc-titanium-plate", amount=5})
+	-- Crusher: + 5 Titanium
+	frep.add_ingredient("crusher", {type="item", name="cc-titanium-plate", amount=5})
+	-- Thruster: + 5 Titanium
+	frep.add_ingredient("thruster", {type="item", name="cc-titanium-plate", amount=5})
+	-- ICON
+	data.raw.recipe["casting-low-density-structure"].icon = "__complex-chemistry__/graphics/icons/casting-low-density-structure.png"
+end
+

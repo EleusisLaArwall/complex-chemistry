@@ -1,0 +1,542 @@
+--local util = require("__enriching-industry__.api")
+
+-- Complex Chemistry Mod Settings
+local cc_settings = require ("cc-settings")
+
+data:extend(
+{
+	{
+		type = "recipe",
+		name = "cc-electrochemical-furnace",
+		enabled = false,
+		energy_required = 1,
+		ingredients =
+		{
+			{type = "item", name = "steel-plate", amount = 8},
+			{type = "item", name = "stone-brick", amount = 8},
+			{type = "item", name = "advanced-circuit", amount = 3},
+			{type = "item", name = "pipe", amount = 5}
+		},
+		results = {{type="item", name="cc-electrochemical-furnace", amount=1}}
+	},
+--======================= SALT ======================= SALT ======================= SALT
+	{
+		type = "recipe",
+		name = "cc-sodium-chloride",
+		categories = {"chemistry"},--ADD "cryogenics"
+		order = "h[chem]-c[salt-ore]-b[sodium-chloride-from-stone]",
+		energy_required = 1,
+		ingredients = {
+			{type="item", name="stone", amount=1},
+			{type="fluid", name="water", amount=15}
+		},
+		results = {
+			{type="item", name="cc-sodium-chloride", amount=1, extra_count_fraction=0.5},
+--			{type="item", name="stone", amount=1, independent_probability=0.2}
+		},
+		main_product = "cc-sodium-chloride",
+		allow_productivity = true,
+		enabled = false,
+		hidden = cc_settings.cc_resource_sodium_chloride,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-sodium-chloride-electrolysis",
+		--icon = "__complex-chemistry__/graphics/icons/recipe/sodium-chloride-electrolysis.png",
+		icons = {
+			{icon="__complex-chemistry__/graphics/icons/sodium-chloride.png", scale=0.3125, shift={0, -6}},
+			{icon="__complex-chemistry__/graphics/icons/fluid/chlorine-gas-" .. cc_settings.cc_chlorine_gas_icon .. ".png", scale=0.25*cc_settings.cc_chlorine_gas_icon_scale, shift={-8, 8}, draw_background=true},
+			{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", scale=0.25*cc_settings.cc_hydrogen_gas_icon_scale, shift={8, 8}, draw_background=true}
+		},
+		categories = {"chemistry"},--ADD "cryogenics"
+		energy_required = 2,
+		ingredients = {
+			{type="item", name="cc-sodium-chloride", amount=2},
+			{type="fluid", name="water", amount=30}
+		},
+		results = {
+			{type="item", name="cc-sodium-hydroxide", amount=2},
+			{type="fluid", name="cc-chlorine-gas", amount=10},
+			{type="fluid", name="cc-hydrogen-gas", amount=10}
+		},
+		main_product = "cc-chlorine-gas",
+		allow_productivity = true,
+		enabled = false,
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-c[chlorine-gas]",
+		crafting_machine_tint =--	CHANGE ME !!!
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-sodium-hydroxide",
+--		icon = "__complex-chemistry__/graphics/icons/sodium-hydroxide.png",
+		categories = {"chemistry"},--ADD "cryogenics"
+		energy_required = 2,
+		emissions_multiplier = 5,
+		ingredients = {
+			{type="item", name="cc-sodium-chloride", amount=2},
+			{type="fluid", name="water", amount=30}
+		},
+		results = {
+			{type="item", name="cc-sodium-hydroxide", amount=2}
+		},
+		main_product = "cc-sodium-hydroxide",
+		allow_productivity = true,
+		enabled = false,
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-d[sodium-hydroxide]",
+		crafting_machine_tint =--	CHANGE ME !!!
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-sodium-hydroxide-neutralization",
+		icon = "__complex-chemistry__/graphics/icons/recipe/sodium-hydroxide-neutralization.png",
+		categories = {"chemistry"},--ADD "cryogenics"
+		energy_required = 1,
+		ingredients = {
+			{type="item", name="cc-sodium-hydroxide", amount=2},
+			{type="fluid", name="sulfuric-acid", amount=10},
+			--{type="fluid", name="water", amount=40}
+		},
+		results = {
+			{type="fluid", name="steam", amount=100, temperature = 165}
+		},
+		main_product = "steam",
+		allow_productivity = true,
+		enabled = false,
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-e[sodium-hydroxide-neutralization]",
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-sodium",
+		categories = {"smelting"},
+		energy_required = 3.2,
+		ingredients = {{type="item", name="cc-sodium-hydroxide", amount=2}},
+		results = {{type="item", name="cc-sodium", amount=1}},
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false
+	},
+	{
+		type = "recipe",
+		name = "cc-hydrogen-gas-from-sodium",
+		categories = {"chemistry"},--ADD "cryogenics"
+		energy_required = 2,
+		ingredients = {
+			{type="item", name="cc-sodium", amount=1},
+			{type="fluid", name="water", amount=20}
+		},
+		results = {
+			{type="fluid", name="cc-hydrogen-gas", amount=10}
+		},
+		main_product = "cc-hydrogen-gas",
+		allow_productivity = true,
+		enabled = false,
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-g[hydrogen-gas-from-sodium]",
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		},
+	},
+--======================= ALU ======================= ALU ======================= ALU
+	{
+		type = "recipe",
+		name = "cc-enriched-aluminium-ore",
+		categories = {"chemistry"},--ADD "cryogenics"
+		energy_required = 4,
+		ingredients = {
+			{type="item", name=cc_settings.cc_enriched_aluminium_ore_ingredient, amount=5},
+			{type="item", name="cc-sodium-hydroxide", amount=2},
+			{type="fluid", name="water", amount=40}
+		},
+		results = {
+			{type="item", name="cc-enriched-aluminium-ore", amount=2}
+		},
+		main_product = "cc-enriched-aluminium-ore",
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-aluminium-plate",
+		categories = {"kiln-smelting-with-fluid"},
+		energy_required = 6,
+		ingredients = {
+			{type="item", name="cc-enriched-aluminium-ore", amount=1},
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=1}
+		},
+		results = {{type="item", name="cc-aluminium-plate", amount=1}},
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {0.93, 0.74, 0.57},
+		}
+	},
+--======================= TITAN ======================= TITAN ======================= TITAN
+	{
+		type = "recipe",
+		name = "cc-enriched-titanium-ore",
+		categories = {"chemistry"},--ADD "cryogenics"
+--		subgroup = "fluid-recipes",
+--		order = "f[chemistry]-m[titanium-extraction]",
+		energy_required = 1,
+		ingredients = {
+			{type="item", name=cc_settings.cc_enriched_titanium_ore_ingredient, amount=5},
+			{type="fluid", name="sulfuric-acid", amount=20}
+		},
+		results = {
+			{type="item", name="cc-enriched-titanium-ore", amount=2}
+		},
+		main_product = "cc-enriched-titanium-ore",
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-titanium-tetrachloride",
+		categories = {"chemistry"},--ADD "cryogenics"
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-m[titanium-tetrachloride]",
+		energy_required = 4,
+		ingredients = {
+			{type="item", name="cc-enriched-titanium-ore", amount=2},
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=1},
+			{type="fluid", name="cc-chlorine-gas", amount=20}
+		},
+		results = {
+			{type="fluid", name="cc-titanium-tetrachloride", amount=10}
+		},
+		main_product = "cc-titanium-tetrachloride",
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	},
+	{
+		type = "recipe",
+		name = "cc-titanium-plate",
+		categories = {"kiln-smelting-with-fluid"},
+		energy_required = 6,
+		ingredients = {
+			{type="fluid", name="cc-titanium-tetrachloride", amount=10},
+			{type="item", name="cc-sodium", amount=2}
+		},
+		results = {
+			{type="item", name="cc-titanium-plate", amount=1},
+			{type="item", name="cc-sodium-chloride", amount_min=0, amount_max=2}
+		},
+		main_product = "cc-titanium-plate",
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {0.74, 0.93, 0.57},
+		}
+	},
+--======================= MISC ======================= MISC ======================= MISC
+	{
+		type = "recipe",
+		name = "cc-solid-fuel-from-hydrogen-gas",
+		icons = {
+			{icon="__base__/graphics/icons/solid-fuel.png"},
+			{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", shift={-8, -8}, scale=0.25*cc_settings.cc_hydrogen_gas_icon_scale, draw_background=true, floating=true}
+		},
+		categories = {"chemistry"},
+		subgroup = "fluid-recipes",
+		order = "f[chemistry]-m[hydrogen-gas]",
+		energy_required = 1,
+		ingredients = {
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=2},
+			{type="fluid", name="cc-hydrogen-gas", amount=40}
+		},
+		results = {
+			{type="item", name="solid-fuel", amount=1}
+		},
+		main_product = "solid-fuel",
+		allow_productivity = true,
+		auto_recycle = false,
+		enabled = false,
+		crafting_machine_tint =
+		{
+			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+		}
+	}
+}
+)
+
+if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
+	local util = require("__crushing-industry__.api")
+	data:extend(
+	{
+--======================= SALT ======================= SALT ======================= SALT
+		{
+			type = "recipe",
+			name = "cc-sodium-chloride-from-sand",
+			categories = {"chemistry"},--ADD "cryogenics"
+			order = "h[chem]-c[salt-ore]-c[sodium-chloride-from-sand]",
+			factoriopedia_alternative = "cc-sodium-chloride",
+			energy_required = 1,
+			ingredients = {
+				{type="item", name="sand", amount=2},
+				{type="fluid", name="water", amount=15}
+			},
+			results = {
+				{type="item", name="cc-sodium-chloride", amount=2},--, extra_count_fraction=0.5},
+	--			{type="item", name="stone", amount=1, independent_probability=0.2}
+			},
+			main_product = "cc-sodium-chloride",
+			allow_productivity = true,
+			enabled = false,
+			--hidden = not cc_settings.cc_resource_sodium_chloride,
+			crafting_machine_tint =
+			{
+				primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
+				secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
+				tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
+				quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			}
+		},
+--======================= ALU ======================= ALU ======================= ALU
+		{
+			type = "recipe",
+			name = "cc-crushed-aluminium-ore",
+			icons = CrushingIndustry.make_crushing_icons("cc-aluminium-ore"),
+			localised_name = {"recipe-name.cc-crushing-recipe", {"item-name.cc-aluminium-ore"}},
+			categories = {"basic-crushing"},
+			energy_required = 1.2,
+			ingredients = {{type="item", name="cc-aluminium-ore", amount=1}},
+			results = {
+				{type="item", name="cc-crushed-aluminium-ore", amount=1, extra_count_fraction=0.5},
+				CrushingIndustry.make_crushing_byproduct("cc-aluminium-ore"),
+			},
+			main_product = "cc-crushed-aluminium-ore",
+			allow_productivity = true,
+			auto_recycle = false,
+			enabled = false,
+			hidden = not cc_settings.cc_resource_aluminium_ore
+		},
+--======================= TITAN ======================= TITAN ======================= TITAN
+		{
+			type = "recipe",
+			name = "cc-crushed-titanium-ore",
+			icons = CrushingIndustry.make_crushing_icons("cc-titanium-ore"),
+			localised_name = {"recipe-name.cc-crushing-recipe", {"item-name.cc-titanium-ore"}},
+			categories = {"basic-crushing"},
+			energy_required = 1.2,
+			ingredients = {{type="item", name="cc-titanium-ore", amount=1}},
+			results = {
+				{type="item", name="cc-crushed-titanium-ore", amount=1, extra_count_fraction=0.5},
+				CrushingIndustry.make_crushing_byproduct("cc-titanium-ore"),
+			},
+			main_product = "cc-crushed-titanium-ore",
+			allow_productivity = true,
+			auto_recycle = false,
+			enabled = false,
+			hidden = not cc_settings.cc_resource_titanium_ore
+		}
+	})
+end
+
+if mods["space-age"] then
+	data:extend(
+	{
+-- VULCANUS
+--======================= ALU ======================= ALU ======================= ALU
+		{
+			type = "recipe",
+			name = "cc-aluminium-from-lava",
+			icon = "__complex-chemistry__/graphics/icons/aluminium-from-lava.png",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "a[melting]-a[lava-c-d]",
+			auto_recycle = false,
+			enabled = false,
+			ingredients =
+			{
+				{type = "fluid", name = "lava", amount = 500},
+				{type = "fluid", name = "water", amount = 100},
+				{type = "item", name = "cc-sodium-hydroxide", amount = 20},
+				{type = "item", name = "calcite", amount = 1},
+			},
+			energy_required = 16,
+			results =
+			{
+				{type = "item", name = "cc-enriched-aluminium-ore", amount = 20},
+--				{type = "item", name = "stone", amount = 10},
+			},
+			allow_productivity = true
+		},
+		{
+			type = "recipe",
+			name = "cc-molten-aluminium",
+	--		icon = "__complex-chemistry__/graphics/icons/fluid/molten-aluminium.png",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "a[melting]-d[b-molten-aluminium]",
+			auto_recycle = false,
+			enabled = false,
+			ingredients =
+			{
+				{type = "item", name = "cc-enriched-aluminium-ore", amount = 100},
+				{type = "item", name = "crushed-coal", amount = 10},
+				{type = "item", name = "calcite", amount = 1},
+			},
+			energy_required = 16,
+			results =
+			{
+				{type = "fluid", name = "cc-molten-aluminium", amount = 500},
+			},
+			allow_productivity = true,
+			hide_from_signal_gui = false,
+			main_product =  "cc-molten-aluminium"
+		},
+		{
+			type = "recipe",
+			name = "cc-casting-aluminium",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "b[casting]-c[h-casting-aluminium]",
+			icon = "__complex-chemistry__/graphics/icons/casting-aluminium-plate.png",
+			enabled = false,
+			ingredients =
+			{
+				{type = "fluid", name = "cc-molten-aluminium", amount = 20, fluidbox_multiplier = 10},
+			},
+			energy_required = 1.6,
+			allow_decomposition = false,
+			results = {{type = "item", name = "cc-aluminium-plate", amount = 2}},
+			allow_productivity = true
+		},
+--======================= TITAN ======================= TITAN ======================= TITAN
+		{
+			type = "recipe",
+			name = "cc-titanium-from-lava",
+			icon = "__complex-chemistry__/graphics/icons/titanium-from-lava.png",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "a[melting]-a[lava-c-e]",
+			auto_recycle = false,
+			enabled = false,
+			ingredients =
+			{
+				{type = "fluid", name = "lava", amount = 500},
+				{type = "fluid", name = "sulfuric-acid", amount = 200},
+				{type = "item", name = "calcite", amount = 1},
+			},
+			energy_required = 16,
+			results =
+			{
+				{type = "item", name = "cc-enriched-titanium-ore", amount = 20},
+--				{type = "fluid", name = "cc-molten-titanium", amount = 250},
+--				{type = "item", name = "stone", amount = 10},
+			},
+			allow_productivity = true
+		},
+		{
+			type = "recipe",
+			name = "cc-molten-titanium",
+	--		icon = "__complex-chemistry__/graphics/icons/fluid/molten-titanium.png",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "a[melting]-d[c-molten-titanium]",
+			auto_recycle = false,
+			enabled = false,
+			ingredients =
+			{
+				{type = "item", name = "cc-sodium", amount = 100},
+				{type = "item", name = "calcite", amount = 1},
+				{type = "fluid", name = "cc-titanium-tetrachloride", amount = 500},
+			},
+			energy_required = 16,
+			results =
+			{
+				{type = "fluid", name = "cc-molten-titanium", amount = 500},
+			},
+			allow_productivity = true,
+			hide_from_signal_gui = false,
+			main_product =  "cc-molten-titanium"
+		},
+		{
+			type = "recipe",
+			name = "cc-casting-titanium",
+			categories = {"metallurgy"},
+			subgroup = "vulcanus-processes",
+			order = "b[casting]-c[i-casting-titanium]",
+			icon = "__complex-chemistry__/graphics/icons/casting-titanium-plate.png",
+			enabled = false,
+			ingredients =
+			{
+				{type = "fluid", name = "cc-molten-titanium", amount = 20, fluidbox_multiplier = 10},
+			},
+			energy_required = 1.6,
+			allow_decomposition = false,
+			results = {{type = "item", name = "cc-titanium-plate", amount = 2}},
+			allow_productivity = true
+		}
+	})
+end
+
+--======================= SALT ======================= SALT ======================= SALT
+--======================= ALU ======================= ALU ======================= ALU
+--======================= TITAN ======================= TITAN ======================= TITAN

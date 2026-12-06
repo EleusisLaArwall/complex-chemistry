@@ -1,0 +1,92 @@
+-- Complex Chemistry Mod Settings
+local cc_settings = require ("cc-settings")
+
+data:extend(
+{
+	{
+		type = "fluid",
+		name = "cc-hydrogen-gas",
+		subgroup = "fluid",
+		default_temperature = 25,
+		max_temperature = 100,
+		heat_capacity = "0.01kJ",
+		base_color = {0.95, 0.95, 0.95},
+		flow_color = {0.57, 0.57, 0.57},--	CHANGE ME
+--		flow_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+--			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+		icon = "__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_chlorine_gas_icon .. ".png",
+		order = "a[fluid]-d[chemicals]-g[gas]-b[hydrogen-gas]"
+	},
+	{
+		type = "fluid",
+		name = "cc-chlorine-gas",
+		subgroup = "fluid",
+		default_temperature = 25,
+		max_temperature = 100,
+		heat_capacity = "0.01kJ",
+		base_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+		flow_color = {0.95, 0.95, 0.95},
+--			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+		icon = "__complex-chemistry__/graphics/icons/fluid/chlorine-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png",
+		order = "a[fluid]-d[chemicals]-g[gas]-f[chlorine-gas]"
+	},
+	{
+		type = "fluid",
+		name = "cc-titanium-tetrachloride",
+		subgroup = "fluid",
+		default_temperature = 25,
+		max_temperature = 135,
+		heat_capacity = "0.01kJ",
+		base_color = {0.5, 0.5, 0.5},
+		flow_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+--			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+		icon = "__complex-chemistry__/graphics/icons/fluid/titanium-tetrachloride-" .. cc_settings.cc_titanium_tetrachloride_icon .. ".png",
+		order = "a[fluid]-d[chemicals]-g[lqd]-m[titanium-tetrachloride]"
+	},
+-- 	{
+-- 		type = "fluid",
+-- 		name = "cc-silicon-tetrachloride",
+-- 		subgroup = "fluid",
+-- 		default_temperature = 25,
+-- 		max_temperature = 55,
+-- 		heat_capacity = "0.01kJ",
+-- 		base_color = {0.5, 0.5, 0.5},
+-- 		flow_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+-- --			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
+-- 		icon = "__complex-chemistry__/graphics/icons/fluid/silicon-tetrachloride.png",
+-- 		order = "a[fluid]-d[chemicals]-g[lqd]-j[silicon-tetrachloride]"
+-- 	}
+}
+)
+if mods["space-age"] then
+	data:extend(
+	{
+		{
+			type = "fluid",
+			name = "cc-molten-aluminium",
+			icon = "__complex-chemistry__/graphics/icons/fluid/molten-aluminium.png",
+			subgroup = "fluid",
+			order = "b[new-fluid]-b[vulcanus]-e[molten-aluminium]",
+			default_temperature = 200,
+			max_temperature = 2000,
+			heat_capacity = "0.01kJ",
+			base_color = {0.83, 0.83, 0.83},
+			flow_color = {0.24, 0.24, 0.24},
+			auto_barrel = false
+		},
+		{
+			type = "fluid",
+			name = "cc-molten-titanium",
+			icon = "__complex-chemistry__/graphics/icons/fluid/molten-titanium.png",
+			subgroup = "fluid",
+			order = "b[new-fluid]-b[vulcanus]-f[molten-titanium]",
+			default_temperature = 300,
+			max_temperature = 2000,
+			heat_capacity = "0.01kJ",
+			base_color = {0.52, 0.52, 0.52},
+			flow_color = {0.1, 0.1, 0.1},
+			auto_barrel = false
+		}
+	}
+	)
+end

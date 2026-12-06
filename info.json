@@ -1,0 +1,21 @@
+{
+	"name": "complex-chemistry",
+	"version": "0.0.1",
+	"title": "Complex Chemistry",
+	"author": "EleusisLaArwall",
+	"homepage": "",
+	"description": "Adds complex chemical production chains involving salt, chlorine, aluminium, titanium and more.",
+	"factorio_version": "2.1",
+	"dependencies": [
+		"base >= 1.0",
+		"? space-age",
+		"? alloy-smelting",
+		"? basic-chemistry",
+		"? crushing-industry",
+		"? enriching-industry",
+		"fdsl",
+		"? full-control",
+		"? aai-industry"
+	]
+}
+

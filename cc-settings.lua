@@ -1,0 +1,61 @@
+local cc_settings = require ("cc-defaults")
+
+-- Read Mod Settings
+--cc_settings. = settings.startup[""].value
+-- Complex Chemistry
+cc_settings.cc_chlorine_gas_icon = settings.startup["cc-chlorine-gas-icon"].value
+cc_settings.cc_hydrogen_gas_icon = settings.startup["cc-hydrogen-gas-icon"].value
+cc_settings.cc_titanium_tetrachloride_icon = settings.startup["cc-titanium-tetrachloride-icon"].value
+cc_settings.cc_resource_sodium_chloride = settings.startup["cc-resource-sodium-chloride"].value
+cc_settings.cc_resource_aluminium_ore = settings.startup["cc-resource-aluminium-ore"].value
+cc_settings.cc_resource_titanium_ore = settings.startup["cc-resource-titanium-ore"].value
+
+--	Default scale = 1 cloud-based icons
+if string.find(cc_settings.cc_chlorine_gas_icon, "cloud") then
+	cc_settings.cc_chlorine_gas_icon_scale = 1.2
+end
+if string.find(cc_settings.cc_hydrogen_gas_icon, "cloud") then
+	cc_settings.cc_hydrogen_gas_icon_scale = 1.2
+end
+
+-- Crushing Industry
+if mods["crushing-industry"] then
+	cc_settings.ci_glass = settings.startup["crushing-industry-glass"].value
+	cc_settings.ci_ore_crushing = settings.startup["crushing-industry-ore"].value
+	cc_settings.ci_coal_crushing = settings.startup["crushing-industry-coal"].value
+	cc_settings.ci_concrete_mix = settings.startup["crushing-industry-concrete-mix"].value
+	cc_settings.ci_byproducts = settings.startup["crushing-industry-byproducts"].value
+	cc_settings.ci_hide_player_crafting = settings.startup["crushing-industry-hide-player-crafting"].value
+	if cc_settings.ci_coal_crushing then
+		cc_settings.cc_coal_ingredient = "crushed-coal"
+	end
+	if cc_settings.ci_ore_crushing then
+		cc_settings.cc_enriched_aluminium_ore_ingredient = "crushed-iron-ore"
+		cc_settings.cc_enriched_titanium_ore_ingredient = "crushed-copper-ore"
+	end
+end
+
+-- Read Full Control Mod Settings (unless defaults is checked)
+--if not cc_settings.cc_overwrite then
+--	cc_settings. = settings.startup[""].value
+--	if mods["aai-industry"] then
+--		cc_settings. = settings.startup[""].value
+--	end
+--end
+
+if cc_settings.cc_resource_aluminium_ore then
+	if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
+		cc_settings.cc_enriched_aluminium_ore_ingredient = "cc-crushed-aluminium-ore"
+	else
+		cc_settings.cc_enriched_aluminium_ore_ingredient = "cc-aluminium-ore"
+	end
+end
+if cc_settings.cc_resource_titanium_ore then
+	if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
+		cc_settings.cc_enriched_titanium_ore_ingredient = "cc-crushed-titanium-ore"
+	else
+		cc_settings.cc_enriched_titanium_ore_ingredient = "cc-titanium-ore"
+	end
+end
+
+return cc_settings

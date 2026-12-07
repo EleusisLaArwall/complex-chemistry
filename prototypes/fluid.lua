@@ -15,7 +15,8 @@ data:extend(
 --		flow_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
 --			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
 		icon = "__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_chlorine_gas_icon .. ".png",
-		order = "a[fluid]-d[chemicals]-g[gas]-b[hydrogen-gas]"
+--		order = "a[fluid]-d[chemicals]-g[gas]-b[hydrogen-gas]"
+		order = "a[fluid]-c[complex-chemistry]-g[gas]-b[hydrogen-gas]"
 	},
 	{
 		type = "fluid",
@@ -28,7 +29,8 @@ data:extend(
 		flow_color = {0.95, 0.95, 0.95},
 --			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
 		icon = "__complex-chemistry__/graphics/icons/fluid/chlorine-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png",
-		order = "a[fluid]-d[chemicals]-g[gas]-f[chlorine-gas]"
+		--		order = "a[fluid]-d[chemicals]-g[gas]-f[chlorine-gas]"
+		order = "a[fluid]-c[complex-chemistry]-g[gas]-f[chlorine-gas]"
 	},
 	{
 		type = "fluid",
@@ -41,7 +43,8 @@ data:extend(
 		flow_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
 --			visualization_color = {0.74, 0.93, 0.57},--	#BCED91	green mist
 		icon = "__complex-chemistry__/graphics/icons/fluid/titanium-tetrachloride-" .. cc_settings.cc_titanium_tetrachloride_icon .. ".png",
-		order = "a[fluid]-d[chemicals]-g[lqd]-m[titanium-tetrachloride]"
+		--		order = "a[fluid]-d[chemicals]-g[lqd]-m[titanium-tetrachloride]"
+		order = "a[fluid]-c[complex-chemistry]-l[lqd]-m[titanium-tetrachloride]"
 	},
 -- 	{
 -- 		type = "fluid",

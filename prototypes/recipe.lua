@@ -70,7 +70,8 @@ data:extend(
 		allow_productivity = true,
 		enabled = false,
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-c[chlorine-gas]",
+--		order = "f[chemistry]-c[chlorine-gas]",
+		order = "d[complex-chemistry]-c[sodium-chloride-electrolysis]",
 		crafting_machine_tint =--	CHANGE ME !!!
 		{
 			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
@@ -97,7 +98,8 @@ data:extend(
 		allow_productivity = true,
 		enabled = false,
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-d[sodium-hydroxide]",
+		--		order = "f[chemistry]-d[sodium-hydroxide]",
+		order = "d[complex-chemistry]-d[sodium-hydroxide]",
 		crafting_machine_tint =--	CHANGE ME !!!
 		{
 			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
@@ -124,7 +126,8 @@ data:extend(
 		allow_productivity = true,
 		enabled = false,
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-e[sodium-hydroxide-neutralization]",
+		--		order = "f[chemistry]-e[sodium-hydroxide-neutralization]",
+		order = "d[complex-chemistry]-f[sodium-hydroxide-neutralization]",
 		crafting_machine_tint =
 		{
 			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
@@ -160,7 +163,8 @@ data:extend(
 		allow_productivity = true,
 		enabled = false,
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-g[hydrogen-gas-from-sodium]",
+		--		order = "f[chemistry]-g[hydrogen-gas-from-sodium]",
+		order = "d[complex-chemistry]-i[hydrogen-gas-from-sodium]",
 		crafting_machine_tint =
 		{
 			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
@@ -246,7 +250,8 @@ data:extend(
 		name = "cc-titanium-tetrachloride",
 		categories = {"chemistry"},--ADD "cryogenics"
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-m[titanium-tetrachloride]",
+		--		order = "f[chemistry]-m[titanium-tetrachloride]",
+		order = "d[complex-chemistry]-m[titanium-tetrachloride]",
 		energy_required = 4,
 		ingredients = {
 			{type="item", name="cc-enriched-titanium-ore", amount=2},
@@ -301,7 +306,8 @@ data:extend(
 		},
 		categories = {"chemistry"},
 		subgroup = "fluid-recipes",
-		order = "f[chemistry]-m[hydrogen-gas]",
+		--		order = "f[chemistry]-m[hydrogen-gas]",
+		order = "b[fluid-chemistry]-c[solid-fuel-from-hydrogen-gas]",
 		energy_required = 1,
 		ingredients = {
 			{type="item", name=cc_settings.cc_coal_ingredient, amount=2},

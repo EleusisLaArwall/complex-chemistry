@@ -331,6 +331,128 @@ data:extend(
 }
 )
 
+if cc_settings.cc_enable_oil_refinement_overhaul then
+	data:extend(
+	{
+		{
+			type = "recipe",
+			name = "cc-basic-crude-oil-processing",
+			icons = {
+				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+				{icon="__base__/graphics/icons/fluid/crude-oil.png", scale=0.296875, shift={0, -13/2}, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={-8, 8}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875, shift={8, 8}, draw_background=true, floating=true}
+			},
+			categories = {"oil-processing"},
+			subgroup = "fluid-recipes",
+--			order = "a[rng-processing]-a[bas-natural-gas-processing]",
+			order = "a[oil-processing]-a[crude-oil-processing]-c[basic]",
+			enabled = true,
+			allow_productivity = true,
+			energy_required = 5,
+			ingredients =
+			{
+				{type = "fluid", name = "crude-oil", amount = 100, fluidbox_index = 2}
+			},
+			results =
+			{
+				{type = "fluid", name = "cc-sour-gas", amount = 10, fluidbox_index = 2},
+				{type = "fluid", name = "petroleum-gas", amount = 45, fluidbox_index = 3}
+			},
+			main_product = "petroleum-gas"
+		},
+		{
+			type = "recipe",
+			name = "cc-advanced-crude-oil-processing",
+			icons = {
+				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+				{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", shift={-8/2, -17/2}, scale=0.234375*cc_settings.cc_hydrogen_gas_icon_scale, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/crude-oil.png", scale=0.234375, shift={8/2, -17/2}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875, shift={8, 8}, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={-23/2, 15/2}, draw_background=true, floating=true}
+			},
+			categories = {"oil-processing"},
+			subgroup = "fluid-recipes",
+--			order = "a[rng-processing]-a[bas-natural-gas-processing]",
+			order = "a[oil-processing]-a[crude-oil-processing]-f[advanced]",
+			enabled = true,
+			allow_productivity = true,
+			energy_required = 5,
+			ingredients =
+			{
+				{type = "fluid", name = "cc-hydrogen-gas", amount = 20},
+				{type = "fluid", name = "crude-oil", amount = 100}
+			},
+			results =
+			{
+				{type = "fluid", name = "cc-processed-oil", amount = 100},
+				{type = "fluid", name = "cc-sour-gas", amount = 10},
+				{type = "fluid", name = "petroleum-gas", amount = 30}
+			},
+			main_product = "cc-processed-oil"
+		},
+		{
+			type = "recipe",
+			name = "cc-processed-oil-refining",
+			icons = {
+				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+				{icon="__base__/graphics/icons/fluid/water.png", shift={-8/2, -17/2}, scale=0.234375, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={9/2, -17/2}, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/heavy-oil.png", scale=0.234375, shift={-23/2, 15/2}, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
+				{icon="__base__/graphics/icons/fluid/light-oil.png", scale=0.234375, shift={23/2, 15/2}, draw_background=true, floating=true}
+			},
+			categories = {"oil-processing"},
+			subgroup = "fluid-recipes",
+--			order = "a[rng-processing]-a[bas-natural-gas-processing]",
+			order = "a[oil-processing]-b[processed-oil-refining]",
+			enabled = true,
+			allow_productivity = true,
+			energy_required = 5,
+			ingredients =
+			{
+				{type = "fluid", name = "water", amount = 50},
+				{type = "fluid", name = "cc-processed-oil", amount = 100}
+			},
+			results =
+			{
+				{type = "fluid", name = "heavy-oil", amount = 25},
+				{type = "fluid", name = "light-oil", amount = 45},
+				{type = "fluid", name = "petroleum-gas", amount = 30}
+			},
+			main_product = "petroleum-gas"
+		},
+		{
+			type = "recipe",
+			name = "cc-sulfur-from-sour-gas",
+			categories = {"chemistry"},
+			factoriopedia_alternative = "sulfur",
+			energy_required = 1,
+			enabled = true,
+			auto_recycle = false,
+			ingredients =
+			{
+				{type = "fluid", name = "water", amount = 30},
+				{type = "fluid", name = "cc-sour-gas", amount = 30}
+			},
+			results =
+			{
+				{type = "item", name = "sulfur", amount = 2}
+			},
+			allow_productivity = true,
+			crafting_machine_tint =
+			{
+				primary = {r = 1.000, g = 0.995, b = 0.089, a = 1.000}, -- #fffd16ff
+				secondary = {r = 1.000, g = 0.974, b = 0.691, a = 1.000}, -- #fff8b0ff
+				tertiary = {r = 0.723, g = 0.638, b = 0.714, a = 1.000}, -- #b8a2b6ff
+				quaternary = {r = 0.954, g = 1.000, b = 0.350, a = 1.000}, -- #f3ff59ff
+			}
+		},
+	}
+	)
+end
+
 if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 	local util = require("__crushing-industry__.api")
 	data:extend(

@@ -1,3 +1,6 @@
+-- Complex Chemistry Mod Settings
+local cc_settings = require ("cc-settings")
+
 local frep = require("__fdsl__.lib.recipe")
 
 -- Iron → Tin | 2 → 1
@@ -44,12 +47,24 @@ frep.replace_ingredient("light-oil-cracking", "water", {type="fluid", name="cc-h
 frep.replace_ingredient("sulfur", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
 frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=5})
 
+if cc_settings.cc_enable_oil_refinement_overhaul then
+	data.raw.recipe["basic-oil-processing"].hidden = true
+	data.raw.recipe["advanced-oil-processing"].hidden = true
+	data.raw.recipe["sulfur"].hidden = true
+end
+
 -- ==========
 --    MODS
 -- ==========
 -- BASIC CHEMISTRY
 if mods["basic-chemistry"] then
+	local bc_settings = require ("__basic-chemistry__.bc-settings")
 	frep.replace_ingredient("bc-petroleum-gas-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
+	if bc_settings.bc_natural_gas and not mods["scrap-chemistry"] then
+		frep.add_result("bc-bas-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
+		frep.add_result("bc-adv-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
+		frep.replace_result("cc-advanced-crude-oil-processing", "petroleum-gas", {type="fluid", name="bc-natural-gas", amount=100})
+	end
 end
 
 -- SPACE AGE

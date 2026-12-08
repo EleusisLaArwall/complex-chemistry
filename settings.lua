@@ -10,13 +10,13 @@ data:extend({
 -- 		allowed_values = { "default", "copper-ore", "iron-ore" },
 -- 		order = "d[map-gen]"
 -- 	},
--- 	{
--- 		type = "bool-setting",
--- 		name = "cc-bool",
--- 		setting_type = "startup",
--- 		default_value = true,
--- 		order = "e[recipe]-a"
--- 	},
+	{
+		type = "bool-setting",
+		name = "cc-enable-oil-refinement-overhaul",
+		setting_type = "startup",
+		default_value = cc_defaults.cc_enable_oil_refinement_overhaul,
+		order = "e[recipe]-a"
+	},
 	{
 		type = "string-setting",
 		name = "cc-chlorine-gas-icon",

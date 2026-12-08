@@ -3,6 +3,7 @@ local cc_settings = require ("cc-defaults")
 -- Read Mod Settings
 --cc_settings. = settings.startup[""].value
 -- Complex Chemistry
+cc_settings.cc_enable_oil_refinement_overhaul = settings.startup["cc-enable-oil-refinement-overhaul"].value
 cc_settings.cc_chlorine_gas_icon = settings.startup["cc-chlorine-gas-icon"].value
 cc_settings.cc_hydrogen_gas_icon = settings.startup["cc-hydrogen-gas-icon"].value
 cc_settings.cc_titanium_tetrachloride_icon = settings.startup["cc-titanium-tetrachloride-icon"].value

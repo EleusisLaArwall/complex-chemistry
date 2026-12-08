@@ -61,6 +61,38 @@ data:extend(
 -- 	}
 }
 )
+
+if cc_settings.cc_enable_oil_refinement_overhaul then
+	data:extend(
+	{
+		{
+			type = "fluid",
+			name = "cc-processed-oil",
+			subgroup = "fluid",
+			default_temperature = 25,
+--			max_temperature = 100,
+--			heat_capacity = "0.01kJ",
+			base_color = {0.95, 0.95, 0.95},
+			flow_color = {0.57, 0.57, 0.77},--	CHANGE ME !!!
+			icon = "__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png",
+			order = "a[fluid]-b[oil]-a[crude-oil]-c[processed-oil]"
+		},
+		{
+			type = "fluid",
+			name = "cc-sour-gas",
+			subgroup = "fluid",
+			default_temperature = 25,
+--			max_temperature = 100,
+--			heat_capacity = "0.01kJ",
+			base_color = {0.95, 0.95, 0.95},
+			flow_color = {0.17, 0.77, 0.77},--	CHANGE ME !!!
+			icon = "__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png",
+			order = "a[fluid]-b[oil]-a[crude-oil]-f[sour-gas]"
+		},
+	}
+	)
+end
+
 if mods["space-age"] then
 	data:extend(
 	{

@@ -340,7 +340,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			icons = {
 				{icon="__complex-chemistry__/graphics/icons/empty.png"},
 				{icon="__base__/graphics/icons/fluid/crude-oil.png", scale=0.296875, shift={0, -13/2}, draw_background=true, floating=true},
-				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={-8, 8}, draw_background=true, floating=true},
+				{icon=cc_settings.cc_petroleum_gas_icon_path, scale=0.296875, shift={-8, 8}, draw_background=true, floating=true},
 				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875, shift={8, 8}, draw_background=true, floating=true}
 			},
 			categories = {"oil-processing"},
@@ -369,9 +369,17 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 				{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", shift={-8/2, -17/2}, scale=0.234375*cc_settings.cc_hydrogen_gas_icon_scale, draw_background=true, floating=true},
 				{icon="__base__/graphics/icons/fluid/crude-oil.png", scale=0.234375, shift={8/2, -17/2}, draw_background=true, floating=true},
 				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875, shift={8, 8}, draw_background=true, floating=true},
-				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
-				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={-23/2, 15/2}, draw_background=true, floating=true}
+				{icon=cc_settings.cc_advanced_crude_oil_processing_gas_icon_path, scale=0.296875, shift={-8, 8}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={0, 15/2}, draw_background=true, floating=true}
 			},
+-- 			icons = {
+-- 				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+-- 				{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", shift={-8/2, -17/2}, scale=0.234375*cc_settings.cc_hydrogen_gas_icon_scale, draw_background=true, floating=true},
+-- 				{icon="__base__/graphics/icons/fluid/crude-oil.png", scale=0.234375, shift={8/2, -17/2}, draw_background=true, floating=true},
+-- 				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875, shift={8, 8}, draw_background=true, floating=true},
+-- 				{icon=cc_settings.cc_petroleum_gas_icon_path, scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
+-- 				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={-23/2, 15/2}, draw_background=true, floating=true}
+-- 			},
 			categories = {"oil-processing"},
 			subgroup = "fluid-recipes",
 --			order = "a[rng-processing]-a[bas-natural-gas-processing]",
@@ -400,7 +408,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 				{icon="__base__/graphics/icons/fluid/water.png", shift={-8/2, -17/2}, scale=0.234375, draw_background=true, floating=true},
 				{icon="__complex-chemistry__/graphics/icons/fluid/processed-oil-drop.png", scale=0.234375, shift={9/2, -17/2}, draw_background=true, floating=true},
 				{icon="__base__/graphics/icons/fluid/heavy-oil.png", scale=0.234375, shift={-23/2, 15/2}, draw_background=true, floating=true},
-				{icon="__base__/graphics/icons/fluid/petroleum-gas.png", scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
+				{icon=cc_settings.cc_petroleum_gas_icon_path, scale=0.296875, shift={0, 8}, draw_background=true, floating=true},
 				{icon="__base__/graphics/icons/fluid/light-oil.png", scale=0.234375, shift={23/2, 15/2}, draw_background=true, floating=true}
 			},
 			categories = {"oil-processing"},

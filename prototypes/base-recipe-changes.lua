@@ -47,11 +47,11 @@ frep.replace_ingredient("light-oil-cracking", "water", {type="fluid", name="cc-h
 frep.replace_ingredient("sulfur", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
 frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=5})
 
-if cc_settings.cc_enable_oil_refinement_overhaul then
-	data.raw.recipe["basic-oil-processing"].hidden = true
-	data.raw.recipe["advanced-oil-processing"].hidden = true
-	data.raw.recipe["sulfur"].hidden = true
-end
+-- if cc_settings.cc_enable_oil_refinement_overhaul then
+-- 	data.raw.recipe["basic-oil-processing"].hidden = true
+-- 	data.raw.recipe["advanced-oil-processing"].hidden = true
+-- 	data.raw.recipe["sulfur"].hidden = true
+-- end
 
 -- ==========
 --    MODS
@@ -64,6 +64,19 @@ if mods["basic-chemistry"] then
 		frep.add_result("bc-bas-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
 		frep.add_result("bc-adv-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
 		frep.replace_result("cc-advanced-crude-oil-processing", "petroleum-gas", {type="fluid", name="bc-natural-gas", amount=100})
+		data.raw.recipe["bc-bas-natural-gas-processing"].icons = {
+				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+				{icon="__basic-chemistry__/graphics/icons/natural-gas.png", scale=0.375, shift={0, -5}, draw_background=true, floating=true},
+				{icon="__basic-chemistry__/graphics/icons/methane-gas-" .. bc_settings.bc_methane_gas_icon .. ".png", scale=0.296875*bc_settings.bc_methane_gas_icon_scale, shift={-8, 8}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.296875*1.2, shift={8, 8}, draw_background=true, floating=true}
+		}
+		data.raw.recipe["bc-adv-natural-gas-processing"].icons = {
+				{icon="__complex-chemistry__/graphics/icons/empty.png"},
+				{icon="__basic-chemistry__/graphics/icons/natural-gas.png", scale=0.375, shift={0, -5}, draw_background=true, floating=true},
+				{icon="__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png", scale=0.25, shift={8, 6}, draw_background=true, floating=true},
+				{icon=cc_settings.cc_petroleum_gas_icon_path, scale=0.25, shift={0, 8}, draw_background=true, floating=true},
+				{icon="__basic-chemistry__/graphics/icons/methane-gas-" .. bc_settings.bc_methane_gas_icon .. ".png", scale=0.25, shift={-8, 6}, draw_background=true, floating=true}
+		}
 	end
 end
 

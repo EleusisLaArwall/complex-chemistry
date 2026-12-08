@@ -1,4 +1,5 @@
 local cc_settings = require ("cc-defaults")
+local bc_settings = require ("__basic-chemistry__.bc-settings")
 
 -- Read Mod Settings
 --cc_settings. = settings.startup[""].value
@@ -17,6 +18,15 @@ if string.find(cc_settings.cc_chlorine_gas_icon, "cloud") then
 end
 if string.find(cc_settings.cc_hydrogen_gas_icon, "cloud") then
 	cc_settings.cc_hydrogen_gas_icon_scale = 1.2
+end
+
+--	Basic Chemistry
+if mods["basic-chemistry"] then
+	if bc_settings.bc_natural_gas then
+		cc_settings.cc_advanced_crude_oil_processing_gas_icon_path = "__basic-chemistry__/graphics/icons/natural-gas.png"
+	end
+	cc_settings.cc_petroleum_gas_icon_scale = bc_settings.bc_petroleum_gas_icon_scale
+	cc_settings.cc_petroleum_gas_icon_path = bc_settings.bc_petroleum_gas_icon_path
 end
 
 -- Crushing Industry

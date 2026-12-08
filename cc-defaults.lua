@@ -14,7 +14,10 @@ local cc_defaults = {
 	cc_resource_titanium_ore = false,
 	cc_enriched_aluminium_ore_ingredient = "iron-ore",
 	cc_enriched_titanium_ore_ingredient = "copper-ore",
-	cc_coal_ingredient = "coal"
+	cc_coal_ingredient = "coal",
+	cc_petroleum_gas_icon_scale = 1,
+	cc_petroleum_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
+	cc_advanced_crude_oil_processing_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png"
 }
 
 return cc_defaults

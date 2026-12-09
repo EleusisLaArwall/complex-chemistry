@@ -12,6 +12,13 @@ ftech.add_prereq("battery", "cc-aluminium")
 ftech.add_prereq("solar-energy", "cc-aluminium")
 ftech.add_prereq("low-density-structure", "cc-titanium")
 
+if cc_settings.cc_enable_oil_refinement_overhaul then
+	ftech.add_unlock("oil-processing", "cc-basic-crude-oil-processing")
+	ftech.add_unlock("oil-processing", "cc-sulfur-from-sour-gas")
+	ftech.add_unlock("advanced-oil-processing", "cc-advanced-crude-oil-processing")
+	ftech.add_unlock("advanced-oil-processing", "cc-processed-oil-refining")
+end
+
 if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 	ftech.add_unlock("cc-electrolysis", "cc-sodium-chloride-from-sand")
 	ftech.add_unlock("cc-aluminium", "cc-crushed-aluminium-ore")

@@ -87,7 +87,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			base_color = {0.95, 0.95, 0.95},
 			flow_color = {0.17, 0.77, 0.77},--	CHANGE ME !!!
 			icon = "__complex-chemistry__/graphics/icons/fluid/sour-gas-cloud.png",
-			order = "a[fluid]-b[oil]-a[crude-oil]-f[sour-gas]"
+			order = "a[fluid]-b[oil]-f[sour-gas]"
 		},
 	}
 	)

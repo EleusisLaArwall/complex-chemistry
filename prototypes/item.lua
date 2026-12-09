@@ -10,7 +10,7 @@ data:extend(
 		name = "cc-electrochemical-furnace",
 		icon = "__complex-chemistry__/graphics/icons/electrochemical-furnace.png",
 		subgroup = "smelting-machine",
-		order = "d[electrochemical-furnace]",
+		order = "c[electrochemical-furnace]",
 		inventory_move_sound = item_sounds.electric_large_inventory_move,
 		pick_sound = item_sounds.electric_large_inventory_pickup,
 		drop_sound = item_sounds.electric_large_inventory_move,

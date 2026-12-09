@@ -347,7 +347,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			subgroup = "fluid-recipes",
 --			order = "a[rng-processing]-a[bas-natural-gas-processing]",
 			order = "a[oil-processing]-a[crude-oil-processing]-c[basic]",
-			enabled = true,
+			enabled = false,
 			allow_productivity = true,
 			energy_required = 5,
 			ingredients =
@@ -356,7 +356,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			},
 			results =
 			{
-				{type = "fluid", name = "cc-sour-gas", amount = 10, fluidbox_index = 2},
+				{type = "fluid", name = "cc-sour-gas", amount = 10, fluidbox_index = 1},
 				{type = "fluid", name = "petroleum-gas", amount = 45, fluidbox_index = 3}
 			},
 			main_product = "petroleum-gas"
@@ -384,7 +384,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			subgroup = "fluid-recipes",
 --			order = "a[rng-processing]-a[bas-natural-gas-processing]",
 			order = "a[oil-processing]-a[crude-oil-processing]-f[advanced]",
-			enabled = true,
+			enabled = false,
 			allow_productivity = true,
 			energy_required = 5,
 			ingredients =
@@ -394,8 +394,8 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			},
 			results =
 			{
-				{type = "fluid", name = "cc-processed-oil", amount = 100},
 				{type = "fluid", name = "cc-sour-gas", amount = 10},
+				{type = "fluid", name = "cc-processed-oil", amount = 100},
 				{type = "fluid", name = "petroleum-gas", amount = 30}
 			},
 			main_product = "cc-processed-oil"
@@ -415,7 +415,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			subgroup = "fluid-recipes",
 --			order = "a[rng-processing]-a[bas-natural-gas-processing]",
 			order = "a[oil-processing]-b[processed-oil-refining]",
-			enabled = true,
+			enabled = false,
 			allow_productivity = true,
 			energy_required = 5,
 			ingredients =
@@ -437,7 +437,7 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			categories = {"chemistry"},
 			factoriopedia_alternative = "sulfur",
 			energy_required = 1,
-			enabled = true,
+			enabled = false,
 			auto_recycle = false,
 			ingredients =
 			{

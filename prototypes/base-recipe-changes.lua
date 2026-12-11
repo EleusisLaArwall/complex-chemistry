@@ -43,18 +43,48 @@ local frep = require("__fdsl__.lib.recipe")
 
 -- LOGISTICS
 -- Roboport: 45 Steel → 30 Steel + 30 Aluminium
-frep.scale_ingredient("roboport", "steel-plate", {amount=2/3})
-frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=30})
+frep.remove_ingredient("roboport", "steel-plate")
+if cc_settings.cc_fc_roboport_steel_plate_amount > 0 then
+	frep.add_ingredient("roboport", {type="item", name="steel-plate", amount=cc_settings.cc_fc_roboport_steel_plate_amount})
+end
+if cc_settings.cc_fc_roboport_aluminium_plate_amount > 0 then
+	frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_roboport_aluminium_plate_amount})
+end
+-- if cc_settings.cc_fc_roboport_steel_plate_scale > 0 then
+-- 	frep.scale_ingredient("roboport", "steel-plate", {amount=cc_settings.cc_fc_roboport_steel_plate_scale})
+-- else
+-- 	frep.remove_ingredient("roboport", "steel-plate")
+-- end
+-- if cc_settings.cc_fc_roboport_aluminium_plate_amount > 0 then
+-- 	frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_roboport_aluminium_plate_amount})
+-- end
+
 
 -- PRODUCTION
 -- Solar panel: 5 Steel plate → 10 Aluminium plate
-frep.replace_ingredient("solar-panel", "steel-plate", {type="item", name="cc-aluminium-plate", amount=10})
+frep.remove_ingredient("solar-panel", "steel-plate")
+if cc_settings.cc_fc_solar_panel_steel_plate_amount > 0 then
+	frep.add_ingredient("solar-panel", {type="item", name="steel-plate", amount=cc_settings.cc_fc_solar_panel_steel_plate_amount})
+end
+if cc_settings.cc_fc_solar_panel_aluminium_plate_amount > 0 then
+	frep.add_ingredient("solar-panel", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_solar_panel_aluminium_plate_amount})
+end
 -- Heat pipe: 10 Steel plate → 20 Aluminium plate
-frep.replace_ingredient("heat-pipe", "steel-plate", {type="item", name="cc-aluminium-plate", amount=20})
+frep.remove_ingredient("heat-pipe", "steel-plate")
+if cc_settings.cc_fc_heat_pipe_steel_plate_amount > 0 then
+	frep.add_ingredient("heat-pipe", {type="item", name="steel-plate", amount=cc_settings.cc_fc_heat_pipe_steel_plate_amount})
+end
+if cc_settings.cc_fc_heat_pipe_aluminium_plate_amount > 0 then
+	frep.add_ingredient("heat-pipe", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_heat_pipe_aluminium_plate_amount})
+end
 -- Heat exchanger: + 10 Aluminium plate
-frep.add_ingredient("heat-exchanger", {type="item", name="cc-aluminium-plate", amount=10})
+if cc_settings.cc_fc_heat_exchanger_aluminium_plate_amount > 0 then
+	frep.add_ingredient("heat-exchanger", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_heat_exchanger_aluminium_plate_amount})
+end
 -- Steam turbine: + 20 Aluminium plate
-frep.add_ingredient("steam-turbine", {type="item", name="cc-aluminium-plate", amount=20})
+if cc_settings.cc_fc_steam_turbine_aluminium_plate_amount > 0 then
+	frep.add_ingredient("steam-turbine", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_steam_turbine_aluminium_plate_amount})
+end
 
 -- Rocket silo: 1000 Steel → 500 Steel + 500 Aluminium + 100 Titanium
 frep.scale_ingredient("rocket-silo", "steel-plate", {amount=1/2})

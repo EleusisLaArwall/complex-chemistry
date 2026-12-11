@@ -17,7 +17,18 @@ local cc_defaults = {
 	cc_coal_ingredient = "coal",
 	cc_petroleum_gas_icon_scale = 1,
 	cc_petroleum_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
-	cc_advanced_crude_oil_processing_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png"
+	cc_advanced_crude_oil_processing_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
+	cc_fc_overwrite = false,
+--	FC
+	cc_fc_roboport_steel_plate_scale = 2/3,
+	cc_fc_roboport_steel_plate_amount = 30,
+	cc_fc_roboport_aluminium_plate_amount = 30,
+	cc_fc_solar_panel_steel_plate_amount = 0,
+	cc_fc_solar_panel_aluminium_plate_amount = 10,
+	cc_fc_heat_pipe_steel_plate_amount = 0,
+	cc_fc_heat_pipe_aluminium_plate_amount = 20,
+	cc_fc_heat_exchanger_aluminium_plate_amount = 10,
+	cc_fc_steam_turbine_aluminium_plate_amount = 20
 }
 
 return cc_defaults

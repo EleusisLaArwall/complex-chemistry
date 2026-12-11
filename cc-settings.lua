@@ -53,6 +53,17 @@ end
 --		cc_settings. = settings.startup[""].value
 --	end
 --end
+if not cc_settings.cc_fc_overwrite then
+--	cc_settings.cc_fc_roboport_steel_plate_scale = settings.startup["cc-fc-roboport-steel-plate-scale"].value
+	cc_settings.cc_fc_roboport_steel_plate_amount = settings.startup["cc-fc-roboport-steel-plate-amount"].value
+	cc_settings.cc_fc_roboport_aluminium_plate_amount = settings.startup["cc-fc-roboport-aluminium-plate-amount"].value
+	cc_settings.cc_fc_solar_panel_steel_plate_amount = settings.startup["cc-fc-solar-panel-steel-plate-amount"].value
+	cc_settings.cc_fc_solar_panel_aluminium_plate_amount = settings.startup["cc-fc-solar-panel-aluminium-plate-amount"].value
+	cc_settings.cc_fc_heat_pipe_steel_plate_amount = settings.startup["cc-fc-heat-pipe-steel-plate-amount"].value
+	cc_settings.cc_fc_heat_pipe_aluminium_plate_amount = settings.startup["cc-fc-heat-pipe-aluminium-plate-amount"].value
+	cc_settings.cc_fc_heat_exchanger_aluminium_plate_amount = settings.startup["cc-fc-heat-exchanger-aluminium-plate-amount"].value
+	cc_settings.cc_fc_steam_turbine_aluminium_plate_amount = settings.startup["cc-fc-steam-turbine-aluminium-plate-amount"].value
+end
 
 if cc_settings.cc_resource_aluminium_ore then
 	if mods["crushing-industry"] and cc_settings.ci_ore_crushing then

@@ -3,6 +3,35 @@ local cc_settings = require ("cc-settings")
 
 local frep = require("__fdsl__.lib.recipe")
 
+-- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
+-- 	production_type = "output",
+-- 	pipe_covers = pipecoverspictures(),
+-- 	volume = 1000,
+-- 	pipe_connections =
+-- 	{
+-- 		{
+-- 			flow_direction="input-output",
+-- 			direction = defines.direction.west,
+-- 			position = {-2, -1}
+-- 		}
+-- 	}
+-- }
+-- )
+-- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
+-- 	production_type = "output",
+-- 	pipe_covers = pipecoverspictures(),
+-- 	volume = 1000,
+-- 	pipe_connections =
+-- 	{
+-- 		{
+-- 			flow_direction="input-output",
+-- 			direction = defines.direction.east,
+-- 			position = {2, -1}
+-- 		}
+-- 	}
+-- }
+-- )
+
 -- Iron → Tin | 2 → 1
 -- Steel → Aluminium plate | 1 → 2
 -- Iron → Aluminium plate | 5 → 2
@@ -64,8 +93,8 @@ if mods["basic-chemistry"] then
 		frep.replace_ingredient("bc-petroleum-gas-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
 		if bc_settings.bc_natural_gas and not mods["scrap-chemistry"] then
 			frep.add_result("bc-bas-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
-			frep.add_result("bc-adv-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=10, fluidbox_index = 1})-- CHANGE FLUID BOX
-			frep.replace_result("cc-advanced-crude-oil-processing", "petroleum-gas", {type="fluid", name="bc-natural-gas", amount=100})
+			frep.add_result("bc-adv-natural-gas-processing", {type="fluid", name="cc-sour-gas", amount=15, fluidbox_index = 1})-- CHANGE FLUID BOX
+			frep.replace_result("cc-advanced-crude-oil-processing", "petroleum-gas", {type="fluid", name="bc-natural-gas", amount=100})--, fluidbox_index = 3})
 			data.raw.recipe["bc-bas-natural-gas-processing"].icons = {
 					{icon="__complex-chemistry__/graphics/icons/empty.png"},
 					{icon="__basic-chemistry__/graphics/icons/natural-gas.png", scale=0.375, shift={0, -5}, draw_background=true, floating=true},

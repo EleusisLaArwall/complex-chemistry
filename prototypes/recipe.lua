@@ -63,8 +63,8 @@ data:extend(
 		},
 		results = {
 			{type="item", name="cc-sodium-hydroxide", amount=2},
-			{type="fluid", name="cc-chlorine-gas", amount=10},
-			{type="fluid", name="cc-hydrogen-gas", amount=10}
+			{type="fluid", name="cc-chlorine-gas", amount=15},--10},
+			{type="fluid", name="cc-hydrogen-gas", amount=15}--10}
 		},
 		main_product = "cc-chlorine-gas",
 		allow_productivity = true,
@@ -86,7 +86,7 @@ data:extend(
 --		icon = "__complex-chemistry__/graphics/icons/sodium-hydroxide.png",
 		categories = {"chemistry"},--ADD "cryogenics"
 		energy_required = 2,
-		emissions_multiplier = 5,
+		emissions_multiplier = 3,
 		ingredients = {
 			{type="item", name="cc-sodium-chloride", amount=2},
 			{type="fluid", name="water", amount=30}
@@ -151,13 +151,13 @@ data:extend(
 		type = "recipe",
 		name = "cc-hydrogen-gas-from-sodium",
 		categories = {"chemistry"},--ADD "cryogenics"
-		energy_required = 2,
+		energy_required = 1,
 		ingredients = {
 			{type="item", name="cc-sodium", amount=1},
 			{type="fluid", name="water", amount=20}
 		},
 		results = {
-			{type="fluid", name="cc-hydrogen-gas", amount=10}
+			{type="fluid", name="cc-hydrogen-gas", amount=15}
 		},
 		main_product = "cc-hydrogen-gas",
 		allow_productivity = true,
@@ -394,9 +394,9 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 			},
 			results =
 			{
-				{type = "fluid", name = "cc-sour-gas", amount = 10},
-				{type = "fluid", name = "cc-processed-oil", amount = 100},
-				{type = "fluid", name = "petroleum-gas", amount = 30}
+				{type = "fluid", name = "cc-sour-gas", amount = 25},--, fluidbox_index = 1},
+				{type = "fluid", name = "cc-processed-oil", amount = 100},--, fluidbox_index = 2},
+				{type = "fluid", name = "petroleum-gas", amount = 30}--, fluidbox_index = 3}
 			},
 			main_product = "cc-processed-oil"
 		},

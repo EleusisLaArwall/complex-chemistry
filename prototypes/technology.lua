@@ -7,6 +7,10 @@ data:extend({
 		effects = {
 			{
 				type="unlock-recipe",
+				recipe="cc-sodium-chloride"
+			},
+			{
+				type="unlock-recipe",
 				recipe="cc-sodium-chloride-electrolysis"
 			},
 			{

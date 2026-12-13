@@ -11,6 +11,7 @@ cc_settings.cc_titanium_tetrachloride_icon = settings.startup["cc-titanium-tetra
 cc_settings.cc_resource_sodium_chloride = settings.startup["cc-resource-sodium-chloride"].value
 cc_settings.cc_resource_aluminium_ore = settings.startup["cc-resource-aluminium-ore"].value
 cc_settings.cc_resource_titanium_ore = settings.startup["cc-resource-titanium-ore"].value
+cc_settings.cc_fc_overwrite = settings.startup["cc-fc-overwrite"].value
 
 --	Default scale = 1 cloud-based icons
 if string.find(cc_settings.cc_chlorine_gas_icon, "cloud") then
@@ -83,6 +84,58 @@ if not cc_settings.cc_fc_overwrite then
 	cc_settings.cc_fc_light_oil_cracking_hydrogen_gas_amount = settings.startup["cc-fc-light-oil-cracking-hydrogen-gas-amount"].value
 	cc_settings.cc_fc_sulfur_hydrogen_gas_amount = settings.startup["cc-fc-sulfur-hydrogen-gas-amount"].value
 	cc_settings.cc_fc_plastic_bar_chlorine_gas_amount = settings.startup["cc-fc-plastic-bar-chlorine-gas-amount"].value
+	cc_settings.cc_fc_chemical_science_pack_sodium_hydroxide_amount = settings.startup["cc-fc-chemical-science-pack-sodium-hydroxide-amount"].value
+	cc_settings.cc_fc_rocket_iron_plate_amount = settings.startup["cc-fc-rocket-iron-plate-amount"].value
+	cc_settings.cc_fc_rocket_aluminium_plate_amount = settings.startup["cc-fc-rocket-aluminium-plate-amount"].value
+	cc_settings.cc_fc_poison_capsule_coal_amount = settings.startup["cc-fc-poison-capsule-coal-amount"].value
+	cc_settings.cc_fc_poison_capsule_chlorine_gas_amount = settings.startup["cc-fc-poison-capsule-chlorine-gas-amount"].value
+	cc_settings.cc_fc_slowdown_capsule_coal_amount = settings.startup["cc-fc-slowdown-capsule-coal-amount"].value
+	cc_settings.cc_fc_slowdown_capsule_sodium_hydroxide_amount = settings.startup["cc-fc-slowdown-capsule-sodium-hydroxide-amount"].value
+	cc_settings.cc_fc_artillery_turret_titanium_plate_amount = settings.startup["cc-fc-artillery-turret-titanium-plate-amount"].value
+	cc_settings.cc_fc_sodium_chloride_stone_amount = settings.startup["cc-fc-sodium-chloride-stone-amount"].value
+	cc_settings.cc_fc_sodium_chloride_water_amount = settings.startup["cc-fc-sodium-chloride-water-amount"].value
+	cc_settings.cc_fc_sodium_chloride_sodium_chloride_amount = settings.startup["cc-fc-sodium-chloride-sodium-chloride-amount"].value
+	cc_settings.cc_fc_sodium_chloride_signal_lightning_amount = settings.startup["cc-fc-sodium-chloride-signal-lightning-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_chloride_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-sodium-chloride-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_water_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-water-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_hydroxide_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-sodium-hydroxide-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_chlorine_gas_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-chlorine-gas-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_hydrogen_gas_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_sodium_chloride_electrolysis_signal_lightning_amount = settings.startup["cc-fc-sodium-chloride-electrolysis-signal-lightning-amount"].value
+	cc_settings.cc_fc_sodium_sodium_hydroxide_amount = settings.startup["cc-fc-sodium-sodium-hydroxide-amount"].value
+	cc_settings.cc_fc_sodium_sodium_amount = settings.startup["cc-fc-sodium-sodium-amount"].value
+	cc_settings.cc_fc_sodium_signal_lightning_amount = settings.startup["cc-fc-sodium-signal-lightning-amount"].value
+	cc_settings.cc_fc_hydrogen_gas_from_sodium_sodium_amount = settings.startup["cc-fc-hydrogen-gas-from-sodium-sodium-amount"].value
+	cc_settings.cc_fc_hydrogen_gas_from_sodium_water_amount = settings.startup["cc-fc-hydrogen-gas-from-sodium-water-amount"].value
+	cc_settings.cc_fc_hydrogen_gas_from_sodium_hydrogen_gas_amount = settings.startup["cc-fc-hydrogen-gas-from-sodium-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_hydrogen_gas_from_sodium_signal_lightning_amount = settings.startup["cc-fc-hydrogen-gas-from-sodium-signal-lightning-amount"].value
+	cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_coal_amount = settings.startup["cc-fc-solid-fuel-from-hydrogen-gas-coal-amount"].value
+	cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_hydrogen_gas_amount = settings.startup["cc-fc-solid-fuel-from-hydrogen-gas-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_solid_fuel_amount = settings.startup["cc-fc-solid-fuel-from-hydrogen-gas-solid-fuel-amount"].value
+	cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_signal_lightning_amount = settings.startup["cc-fc-solid-fuel-from-hydrogen-gas-signal-lightning-amount"].value
+	cc_settings.cc_fc_enriched_aluminium_ore_iron_ore_amount = settings.startup["cc-fc-enriched-aluminium-ore-iron-ore-amount"].value
+	cc_settings.cc_fc_enriched_aluminium_ore_sodium_hydroxide_amount = settings.startup["cc-fc-enriched-aluminium-ore-sodium-hydroxide-amount"].value
+	cc_settings.cc_fc_enriched_aluminium_ore_water_amount = settings.startup["cc-fc-enriched-aluminium-ore-water-amount"].value
+	cc_settings.cc_fc_enriched_aluminium_ore_enriched_aluminium_ore_amount = settings.startup["cc-fc-enriched-aluminium-ore-enriched-aluminium-ore-amount"].value
+	cc_settings.cc_fc_enriched_aluminium_ore_signal_lightning_amount = settings.startup["cc-fc-enriched-aluminium-ore-signal-lightning-amount"].value
+	cc_settings.cc_fc_aluminium_plate_coal_amount = settings.startup["cc-fc-aluminium-plate-coal-amount"].value
+	cc_settings.cc_fc_aluminium_plate_enriched_aluminium_ore_amount = settings.startup["cc-fc-aluminium-plate-enriched-aluminium-ore-amount"].value
+	cc_settings.cc_fc_aluminium_plate_aluminium_plate_amount = settings.startup["cc-fc-aluminium-plate-aluminium-plate-amount"].value
+	cc_settings.cc_fc_aluminium_plate_signal_lightning_amount = settings.startup["cc-fc-aluminium-plate-signal-lightning-amount"].value
+	cc_settings.cc_fc_enriched_titanium_ore_copper_ore_amount = settings.startup["cc-fc-enriched-titanium-ore-copper-ore-amount"].value
+	cc_settings.cc_fc_enriched_titanium_ore_sulfuric_acid_amount = settings.startup["cc-fc-enriched-titanium-ore-sulfuric-acid-amount"].value
+	cc_settings.cc_fc_enriched_titanium_ore_enriched_titanium_ore_amount = settings.startup["cc-fc-enriched-titanium-ore-enriched-titanium-ore-amount"].value
+	cc_settings.cc_fc_enriched_titanium_ore_signal_lightning_amount = settings.startup["cc-fc-enriched-titanium-ore-signal-lightning-amount"].value
+	cc_settings.cc_fc_titanium_tetrachloride_enriched_titanium_ore_amount = settings.startup["cc-fc-titanium-tetrachloride-enriched-titanium-ore-amount"].value
+	cc_settings.cc_fc_titanium_tetrachloride_coal_amount = settings.startup["cc-fc-titanium-tetrachloride-coal-amount"].value
+	cc_settings.cc_fc_titanium_tetrachloride_chlorine_gas_amount = settings.startup["cc-fc-titanium-tetrachloride-chlorine-gas-amount"].value
+	cc_settings.cc_fc_titanium_tetrachloride_titanium_tetrachloride_amount = settings.startup["cc-fc-titanium-tetrachloride-titanium-tetrachloride-amount"].value
+	cc_settings.cc_fc_titanium_tetrachloride_signal_lightning_amount = settings.startup["cc-fc-titanium-tetrachloride-signal-lightning-amount"].value
+	cc_settings.cc_fc_titanium_plate_titanium_tetrachloride_amount = settings.startup["cc-fc-titanium-plate-titanium-tetrachloride-amount"].value
+	cc_settings.cc_fc_titanium_plate_sodium_amount = settings.startup["cc-fc-titanium-plate-sodium-amount"].value
+	cc_settings.cc_fc_titanium_plate_titanium_plate_amount = settings.startup["cc-fc-titanium-plate-titanium-plate-amount"].value
+	cc_settings.cc_fc_titanium_plate_sodium_chloride_amount = settings.startup["cc-fc-titanium-plate-sodium-chloride-amount"].value
+	cc_settings.cc_fc_titanium_plate_signal_lightning_amount = settings.startup["cc-fc-titanium-plate-signal-lightning-amount"].value
 end
 
 if cc_settings.cc_resource_aluminium_ore then

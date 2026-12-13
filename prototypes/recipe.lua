@@ -25,13 +25,14 @@ data:extend(
 		name = "cc-sodium-chloride",
 		categories = {"chemistry"},--ADD "cryogenics"
 		order = "h[chem]-c[salt-ore]-b[sodium-chloride-from-stone]",
-		energy_required = 1,
+		energy_required = cc_settings.cc_fc_sodium_chloride_signal_lightning_amount,
 		ingredients = {
-			{type="item", name="stone", amount=1},
-			{type="fluid", name="water", amount=15}
+			{type="item", name="stone", amount=cc_settings.cc_fc_sodium_chloride_stone_amount},
+			{type="fluid", name="water", amount=cc_settings.cc_fc_sodium_chloride_water_amount},
 		},
 		results = {
-			{type="item", name="cc-sodium-chloride", amount=1, extra_count_fraction=0.5},
+			{type="item", name="cc-sodium-chloride", amount=cc_settings.cc_fc_sodium_chloride_sodium_chloride_amount},
+--			{type="item", name="cc-sodium-chloride", amount=1, extra_count_fraction=0.5},
 --			{type="item", name="stone", amount=1, independent_probability=0.2}
 		},
 		main_product = "cc-sodium-chloride",
@@ -56,15 +57,15 @@ data:extend(
 			{icon="__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png", scale=0.25*cc_settings.cc_hydrogen_gas_icon_scale, shift={8, 8}, draw_background=true}
 		},
 		categories = {"chemistry"},--ADD "cryogenics"
-		energy_required = 2,
+		energy_required = cc_settings.cc_fc_sodium_chloride_electrolysis_signal_lightning_amount,
 		ingredients = {
-			{type="item", name="cc-sodium-chloride", amount=2},
-			{type="fluid", name="water", amount=30}
+			{type="item", name="cc-sodium-chloride", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_chloride_amount},
+			{type="fluid", name="water", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_water_amount},
 		},
 		results = {
-			{type="item", name="cc-sodium-hydroxide", amount=2},
-			{type="fluid", name="cc-chlorine-gas", amount=15},--10},
-			{type="fluid", name="cc-hydrogen-gas", amount=15}--10}
+			{type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_hydroxide_amount},
+			{type="fluid", name="cc-chlorine-gas", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_chlorine_gas_amount},
+			{type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_hydrogen_gas_amount},
 		},
 		main_product = "cc-chlorine-gas",
 		allow_productivity = true,
@@ -140,9 +141,13 @@ data:extend(
 		type = "recipe",
 		name = "cc-sodium",
 		categories = {"smelting"},
-		energy_required = 3.2,
-		ingredients = {{type="item", name="cc-sodium-hydroxide", amount=2}},
-		results = {{type="item", name="cc-sodium", amount=1}},
+		energy_required = cc_settings.cc_fc_sodium_signal_lightning_amount,
+		ingredients = {
+			{type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_sodium_sodium_hydroxide_amount},
+		},
+		results = {
+			{type="item", name="cc-sodium", amount=cc_settings.cc_fc_sodium_sodium_amount},
+		},
 		allow_productivity = true,
 		auto_recycle = false,
 		enabled = false
@@ -151,13 +156,13 @@ data:extend(
 		type = "recipe",
 		name = "cc-hydrogen-gas-from-sodium",
 		categories = {"chemistry"},--ADD "cryogenics"
-		energy_required = 1,
+		energy_required = cc_settings.cc_fc_hydrogen_gas_from_sodium_signal_lightning_amount,
 		ingredients = {
-			{type="item", name="cc-sodium", amount=1},
-			{type="fluid", name="water", amount=20}
+			{type="item", name="cc-sodium", amount=cc_settings.cc_fc_hydrogen_gas_from_sodium_sodium_amount},
+			{type="fluid", name="water", amount=cc_settings.cc_fc_hydrogen_gas_from_sodium_water_amount},
 		},
 		results = {
-			{type="fluid", name="cc-hydrogen-gas", amount=15}
+			{type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_hydrogen_gas_from_sodium_hydrogen_gas_amount},
 		},
 		main_product = "cc-hydrogen-gas",
 		allow_productivity = true,
@@ -178,14 +183,15 @@ data:extend(
 		type = "recipe",
 		name = "cc-enriched-aluminium-ore",
 		categories = {"chemistry"},--ADD "cryogenics"
-		energy_required = 4,
+		energy_required = cc_settings.cc_fc_enriched_aluminium_ore_signal_lightning_amount,
 		ingredients = {
-			{type="item", name=cc_settings.cc_enriched_aluminium_ore_ingredient, amount=5},
-			{type="item", name="cc-sodium-hydroxide", amount=2},
-			{type="fluid", name="water", amount=40}
+--			{type="item", name=cc_settings.cc_enriched_aluminium_ore_ingredient, amount=5},
+			{type="item", name=cc_settings.cc_enriched_aluminium_ore_ingredient, amount=cc_settings.cc_fc_enriched_aluminium_ore_iron_ore_amount},
+			{type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_enriched_aluminium_ore_sodium_hydroxide_amount},
+			{type="fluid", name="water", amount=cc_settings.cc_fc_enriched_aluminium_ore_water_amount},
 		},
 		results = {
-			{type="item", name="cc-enriched-aluminium-ore", amount=2}
+			{type="item", name="cc-enriched-aluminium-ore", amount=cc_settings.cc_fc_enriched_aluminium_ore_enriched_aluminium_ore_amount},
 		},
 		main_product = "cc-enriched-aluminium-ore",
 		allow_productivity = true,
@@ -203,12 +209,15 @@ data:extend(
 		type = "recipe",
 		name = "cc-aluminium-plate",
 		categories = {"kiln-smelting-with-fluid"},
-		energy_required = 6,
+		energy_required = cc_settings.cc_fc_aluminium_plate_signal_lightning_amount,
 		ingredients = {
-			{type="item", name="cc-enriched-aluminium-ore", amount=1},
-			{type="item", name=cc_settings.cc_coal_ingredient, amount=1}
+--			{type="item", name=cc_settings.cc_coal_ingredient, amount=1}
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=cc_settings.cc_fc_aluminium_plate_coal_amount},
+			{type="item", name="cc-enriched-aluminium-ore", amount=cc_settings.cc_fc_aluminium_plate_enriched_aluminium_ore_amount},
 		},
-		results = {{type="item", name="cc-aluminium-plate", amount=1}},
+		results = {
+			{type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_aluminium_plate_aluminium_plate_amount},
+		},
 		allow_productivity = true,
 		auto_recycle = false,
 		enabled = false,
@@ -225,13 +234,14 @@ data:extend(
 		categories = {"chemistry"},--ADD "cryogenics"
 --		subgroup = "fluid-recipes",
 --		order = "f[chemistry]-m[titanium-extraction]",
-		energy_required = 1,
+		energy_required = cc_settings.cc_fc_enriched_titanium_ore_signal_lightning_amount,
 		ingredients = {
-			{type="item", name=cc_settings.cc_enriched_titanium_ore_ingredient, amount=5},
-			{type="fluid", name="sulfuric-acid", amount=20}
+--			{type="item", name=cc_settings.cc_enriched_titanium_ore_ingredient, amount=5},
+			{type="item", name=cc_settings.cc_enriched_titanium_ore_ingredient, amount=cc_settings.cc_fc_enriched_titanium_ore_copper_ore_amount},
+			{type="fluid", name="sulfuric-acid", amount=cc_settings.cc_fc_enriched_titanium_ore_sulfuric_acid_amount},
 		},
 		results = {
-			{type="item", name="cc-enriched-titanium-ore", amount=2}
+			{type="item", name="cc-enriched-titanium-ore", amount=cc_settings.cc_fc_enriched_titanium_ore_enriched_titanium_ore_amount},
 		},
 		main_product = "cc-enriched-titanium-ore",
 		allow_productivity = true,
@@ -252,14 +262,15 @@ data:extend(
 		subgroup = "fluid-recipes",
 		--		order = "f[chemistry]-m[titanium-tetrachloride]",
 		order = "d[complex-chemistry]-m[titanium-tetrachloride]",
-		energy_required = 4,
+		energy_required = cc_settings.cc_fc_titanium_tetrachloride_signal_lightning_amount,
 		ingredients = {
-			{type="item", name="cc-enriched-titanium-ore", amount=2},
-			{type="item", name=cc_settings.cc_coal_ingredient, amount=1},
-			{type="fluid", name="cc-chlorine-gas", amount=20}
+--			{type="item", name=cc_settings.cc_coal_ingredient, amount=1},
+			{type="item", name="cc-enriched-titanium-ore", amount=cc_settings.cc_fc_titanium_tetrachloride_enriched_titanium_ore_amount},
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=cc_settings.cc_fc_titanium_tetrachloride_coal_amount},
+			{type="fluid", name="cc-chlorine-gas", amount=cc_settings.cc_fc_titanium_tetrachloride_chlorine_gas_amount},
 		},
 		results = {
-			{type="fluid", name="cc-titanium-tetrachloride", amount=10}
+			{type="fluid", name="cc-titanium-tetrachloride", amount=cc_settings.cc_fc_titanium_tetrachloride_titanium_tetrachloride_amount},
 		},
 		main_product = "cc-titanium-tetrachloride",
 		allow_productivity = true,
@@ -277,14 +288,14 @@ data:extend(
 		type = "recipe",
 		name = "cc-titanium-plate",
 		categories = {"kiln-smelting-with-fluid"},
-		energy_required = 6,
+		energy_required = cc_settings.cc_fc_titanium_plate_signal_lightning_amount,
 		ingredients = {
-			{type="fluid", name="cc-titanium-tetrachloride", amount=10},
-			{type="item", name="cc-sodium", amount=2}
+			{type="fluid", name="cc-titanium-tetrachloride", amount=cc_settings.cc_fc_titanium_plate_titanium_tetrachloride_amount},
+			{type="item", name="cc-sodium", amount=cc_settings.cc_fc_titanium_plate_sodium_amount},
 		},
 		results = {
-			{type="item", name="cc-titanium-plate", amount=1},
-			{type="item", name="cc-sodium-chloride", amount_min=0, amount_max=2}
+			{type="item", name="cc-titanium-plate", amount=cc_settings.cc_fc_titanium_plate_titanium_plate_amount},
+			{type="item", name="cc-sodium-chloride", amount=cc_settings.cc_fc_titanium_plate_sodium_chloride_amount},
 		},
 		main_product = "cc-titanium-plate",
 		allow_productivity = true,
@@ -308,13 +319,14 @@ data:extend(
 		subgroup = "fluid-recipes",
 		--		order = "f[chemistry]-m[hydrogen-gas]",
 		order = "b[fluid-chemistry]-c[solid-fuel-from-hydrogen-gas]",
-		energy_required = 1,
+		energy_required = cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_signal_lightning_amount,
 		ingredients = {
-			{type="item", name=cc_settings.cc_coal_ingredient, amount=2},
-			{type="fluid", name="cc-hydrogen-gas", amount=40}
+--			{type="item", name=cc_settings.cc_coal_ingredient, amount=2},
+			{type="item", name=cc_settings.cc_coal_ingredient, amount=cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_coal_amount},
+			{type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_hydrogen_gas_amount},
 		},
 		results = {
-			{type="item", name="solid-fuel", amount=1}
+			{type="item", name="solid-fuel", amount=cc_settings.cc_fc_solid_fuel_from_hydrogen_gas_solid_fuel_amount},
 		},
 		main_product = "solid-fuel",
 		allow_productivity = true,

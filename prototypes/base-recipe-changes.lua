@@ -167,6 +167,10 @@ end
 if cc_settings.cc_fc_plastic_bar_chlorine_gas_amount > 0 then
 	frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=cc_settings.cc_fc_plastic_bar_chlorine_gas_amount})
 end
+-- chemical-science-pack: +5 sodium-hydroxide
+if cc_settings.cc_fc_chemical_science_pack_sodium_hydroxide_amount > 0 then
+	frep.add_ingredient("chemical-science-pack", {type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_chemical_science_pack_sodium_hydroxide_amount})
+end
 
 if cc_settings.cc_enable_oil_refinement_overhaul then
 	data.raw.recipe["basic-oil-processing"].hidden = true

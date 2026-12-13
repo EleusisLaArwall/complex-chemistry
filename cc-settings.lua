@@ -59,10 +59,30 @@ if not cc_settings.cc_fc_overwrite then
 	cc_settings.cc_fc_roboport_aluminium_plate_amount = settings.startup["cc-fc-roboport-aluminium-plate-amount"].value
 	cc_settings.cc_fc_solar_panel_steel_plate_amount = settings.startup["cc-fc-solar-panel-steel-plate-amount"].value
 	cc_settings.cc_fc_solar_panel_aluminium_plate_amount = settings.startup["cc-fc-solar-panel-aluminium-plate-amount"].value
+	cc_settings.cc_fc_nuclear_reactor_steel_plate_amount = settings.startup["cc-fc-nuclear-reactor-steel-plate-amount"].value
+	cc_settings.cc_fc_nuclear_reactor_aluminium_plate_amount = settings.startup["cc-fc-nuclear-reactor-aluminium-plate-amount"].value
 	cc_settings.cc_fc_heat_pipe_steel_plate_amount = settings.startup["cc-fc-heat-pipe-steel-plate-amount"].value
 	cc_settings.cc_fc_heat_pipe_aluminium_plate_amount = settings.startup["cc-fc-heat-pipe-aluminium-plate-amount"].value
 	cc_settings.cc_fc_heat_exchanger_aluminium_plate_amount = settings.startup["cc-fc-heat-exchanger-aluminium-plate-amount"].value
 	cc_settings.cc_fc_steam_turbine_aluminium_plate_amount = settings.startup["cc-fc-steam-turbine-aluminium-plate-amount"].value
+	cc_settings.cc_fc_rocket_silo_steel_plate_amount = settings.startup["cc-fc-rocket-silo-steel-plate-amount"].value
+	cc_settings.cc_fc_rocket_silo_aluminium_plate_amount = settings.startup["cc-fc-rocket-silo-aluminium-plate-amount"].value
+	cc_settings.cc_fc_rocket_silo_titanium_plate_amount = settings.startup["cc-fc-rocket-silo-titanium-plate-amount"].value
+	cc_settings.cc_fc_cargo_landing_pad_steel_plate_amount = settings.startup["cc-fc-cargo-landing-pad-steel-plate-amount"].value
+	cc_settings.cc_fc_cargo_landing_pad_aluminium_plate_amount = settings.startup["cc-fc-cargo-landing-pad-aluminium-plate-amount"].value
+	cc_settings.cc_fc_cargo_landing_pad_titanium_plate_amount = settings.startup["cc-fc-cargo-landing-pad-titanium-plate-amount"].value
+	cc_settings.cc_fc_battery_iron_plate_amount = settings.startup["cc-fc-battery-iron-plate-amount"].value
+	cc_settings.cc_fc_battery_aluminium_plate_amount = settings.startup["cc-fc-battery-aluminium-plate-amount"].value
+	cc_settings.cc_fc_flying_robot_frame_steel_plate_amount = settings.startup["cc-fc-flying-robot-frame-steel-plate-amount"].value
+	cc_settings.cc_fc_flying_robot_frame_aluminium_plate_amount = settings.startup["cc-fc-flying-robot-frame-aluminium-plate-amount"].value
+	cc_settings.cc_fc_low_density_structure_steel_plate_amount = settings.startup["cc-fc-low-density-structure-steel-plate-amount"].value
+	cc_settings.cc_fc_low_density_structure_aluminium_plate_amount = settings.startup["cc-fc-low-density-structure-aluminium-plate-amount"].value
+	cc_settings.cc_fc_low_density_structure_copper_plate_amount = settings.startup["cc-fc-low-density-structure-copper-plate-amount"].value
+	cc_settings.cc_fc_low_density_structure_titanium_plate_amount = settings.startup["cc-fc-low-density-structure-titanium-plate-amount"].value
+	cc_settings.cc_fc_heavy_oil_cracking_hydrogen_gas_amount = settings.startup["cc-fc-heavy-oil-cracking-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_light_oil_cracking_hydrogen_gas_amount = settings.startup["cc-fc-light-oil-cracking-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_sulfur_hydrogen_gas_amount = settings.startup["cc-fc-sulfur-hydrogen-gas-amount"].value
+	cc_settings.cc_fc_plastic_bar_chlorine_gas_amount = settings.startup["cc-fc-plastic-bar-chlorine-gas-amount"].value
 end
 
 if cc_settings.cc_resource_aluminium_ore then

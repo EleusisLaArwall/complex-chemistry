@@ -69,6 +69,14 @@ end
 if cc_settings.cc_fc_solar_panel_aluminium_plate_amount > 0 then
 	frep.add_ingredient("solar-panel", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_solar_panel_aluminium_plate_amount})
 end
+-- Nuclear reactor: +500 Aluminium
+frep.remove_ingredient("nuclear-reactor", "steel-plate")
+if cc_settings.cc_fc_nuclear_reactor_steel_plate_amount > 0 then
+	frep.add_ingredient("nuclear-reactor", {type="item", name="steel-plate", amount=cc_settings.cc_fc_nuclear_reactor_steel_plate_amount})
+end
+if cc_settings.cc_fc_nuclear_reactor_aluminium_plate_amount > 0 then
+	frep.add_ingredient("nuclear-reactor", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_nuclear_reactor_aluminium_plate_amount})
+end
 -- Heat pipe: 10 Steel plate → 20 Aluminium plate
 frep.remove_ingredient("heat-pipe", "steel-plate")
 if cc_settings.cc_fc_heat_pipe_steel_plate_amount > 0 then
@@ -87,24 +95,78 @@ if cc_settings.cc_fc_steam_turbine_aluminium_plate_amount > 0 then
 end
 
 -- Rocket silo: 1000 Steel → 500 Steel + 500 Aluminium + 100 Titanium
-frep.scale_ingredient("rocket-silo", "steel-plate", {amount=1/2})
-frep.add_ingredient("rocket-silo", {type="item", name="cc-aluminium-plate", amount=500})
-frep.add_ingredient("rocket-silo", {type="item", name="cc-titanium-plate", amount=100})
+frep.remove_ingredient("rocket-silo", "steel-plate")
+if cc_settings.cc_fc_rocket_silo_steel_plate_amount > 0 then
+	frep.add_ingredient("rocket-silo", {type="item", name="steel-plate", amount=cc_settings.cc_fc_rocket_silo_steel_plate_amount})
+end
+if cc_settings.cc_fc_rocket_silo_aluminium_plate_amount > 0 then
+	frep.add_ingredient("rocket-silo", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_rocket_silo_aluminium_plate_amount})
+end
+if cc_settings.cc_fc_rocket_silo_titanium_plate_amount > 0 then
+	frep.add_ingredient("rocket-silo", {type="item", name="cc-titanium-plate", amount=cc_settings.cc_fc_rocket_silo_titanium_plate_amount})
+end
 -- Cargo landing Pad: + 25 Aluminium + 10 Titanium
-frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-aluminium-plate", amount=25})
-frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-titanium-plate", amount=10})
+frep.remove_ingredient("cargo-landing-pad", "steel-plate")
+if cc_settings.cc_fc_cargo_landing_pad_steel_plate_amount > 0 then
+	frep.add_ingredient("cargo-landing-pad", {type="item", name="steel-plate", amount=cc_settings.cc_fc_cargo_landing_pad_steel_plate_amount})
+end
+if cc_settings.cc_fc_cargo_landing_pad_aluminium_plate_amount > 0 then
+	frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_cargo_landing_pad_aluminium_plate_amount})
+end
+if cc_settings.cc_fc_cargo_landing_pad_titanium_plate_amount > 0 then
+	frep.add_ingredient("cargo-landing-pad", {type="item", name="cc-titanium-plate", amount=cc_settings.cc_fc_cargo_landing_pad_titanium_plate_amount})
+end
 
 -- INTERMEDIATE
-frep.replace_ingredient("battery", "iron-plate", {type="item", name="cc-aluminium-plate", amount=1})
-frep.replace_ingredient("flying-robot-frame", "steel-plate", {type="item", name="cc-aluminium-plate", amount=2})
-frep.replace_ingredient("low-density-structure", "steel-plate", {type="item", name="cc-aluminium-plate", amount=4})
-frep.replace_ingredient("low-density-structure", "copper-plate", {type="item", name="cc-titanium-plate", amount=4})
+-- Battery: 1 iron → 1 aluminium
+frep.remove_ingredient("battery", "iron-plate")
+if cc_settings.cc_fc_battery_iron_plate_amount > 0 then
+	frep.add_ingredient("battery", {type="item", name="iron-plate", amount=cc_settings.cc_fc_battery_iron_plate_amount})
+end
+if cc_settings.cc_fc_battery_aluminium_plate_amount > 0 then
+	frep.add_ingredient("battery", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_battery_aluminium_plate_amount})
+end
+-- Flying-robot-frame: 1 steel → 2 aluminium
+frep.remove_ingredient("flying-robot-frame", "steel-plate")
+if cc_settings.cc_fc_flying_robot_frame_steel_plate_amount > 0 then
+	frep.add_ingredient("flying-robot-frame", {type="item", name="steel-plate", amount=cc_settings.cc_fc_flying_robot_frame_steel_plate_amount})
+end
+if cc_settings.cc_fc_flying_robot_frame_aluminium_plate_amount > 0 then
+	frep.add_ingredient("flying-robot-frame", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_flying_robot_frame_aluminium_plate_amount})
+end
+-- LDS: 2 steel + 20 copper → 4 aluminium + 4 titanium
+frep.remove_ingredient("low-density-structure", "steel-plate")
+frep.remove_ingredient("low-density-structure", "copper-plate")
+if cc_settings.cc_fc_low_density_structure_steel_plate_amount > 0 then
+	frep.add_ingredient("low-density-structure", {type="item", name="steel-plate", amount=cc_settings.cc_fc_low_density_structure_steel_plate_amount})
+end
+if cc_settings.cc_fc_low_density_structure_aluminium_plate_amount > 0 then
+	frep.add_ingredient("low-density-structure", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_low_density_structure_aluminium_plate_amount})
+end
+if cc_settings.cc_fc_low_density_structure_copper_plate_amount > 0 then
+	frep.add_ingredient("low-density-structure", {type="item", name="copper-plate", amount=cc_settings.cc_fc_low_density_structure_copper_plate_amount})
+end
+if cc_settings.cc_fc_low_density_structure_titanium_plate_amount > 0 then
+	frep.add_ingredient("low-density-structure", {type="item", name="cc-titanium-plate", amount=cc_settings.cc_fc_low_density_structure_titanium_plate_amount})
+end
 
 -- CHEMICALS
-frep.replace_ingredient("heavy-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
-frep.replace_ingredient("light-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
-frep.replace_ingredient("sulfur", "water", {type="fluid", name="cc-hydrogen-gas", amount=10})
-frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=5})
+-- Heavy-oil-cracking: 30 water → 10 hydrogen
+if cc_settings.cc_fc_heavy_oil_cracking_hydrogen_gas_amount > 0 then
+	frep.replace_ingredient("heavy-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_heavy_oil_cracking_hydrogen_gas_amount})
+end
+-- Light-oil-cracking: 30 water → 10 hydrogen
+if cc_settings.cc_fc_light_oil_cracking_hydrogen_gas_amount > 0 then
+	frep.replace_ingredient("light-oil-cracking", "water", {type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_light_oil_cracking_hydrogen_gas_amount})
+end
+-- Sulfur: 30 water → 10 hydrogen
+if cc_settings.cc_fc_sulfur_hydrogen_gas_amount > 0 then
+	frep.replace_ingredient("sulfur", "water", {type="fluid", name="cc-hydrogen-gas", amount=cc_settings.cc_fc_sulfur_hydrogen_gas_amount})
+end
+-- Plastic-bar: +5 chlorine
+if cc_settings.cc_fc_plastic_bar_chlorine_gas_amount > 0 then
+	frep.add_ingredient("plastic-bar", {type="fluid", name="cc-chlorine-gas", amount=cc_settings.cc_fc_plastic_bar_chlorine_gas_amount})
+end
 
 if cc_settings.cc_enable_oil_refinement_overhaul then
 	data.raw.recipe["basic-oil-processing"].hidden = true

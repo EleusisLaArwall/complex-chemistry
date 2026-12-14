@@ -4,7 +4,7 @@ local tile_sounds = require("__base__.prototypes.tile.tile-sounds")
 -- Complex Chemistry Mod Settings
 local cc_settings = require ("cc-settings")
 
-local function bcm_resource(resource_parameters, autoplace_parameters)
+local function cc_resource(resource_parameters, autoplace_parameters)
 	resource_autoplace.initialize_patch_set("cc-" .. resource_parameters.name, true)
 --	return
 	data:extend({
@@ -75,7 +75,7 @@ local function bcm_resource(resource_parameters, autoplace_parameters)
 end
 
 if cc_settings.cc_resource_sodium_chloride then
-	bcm_resource(
+	cc_resource(
 		{
 			name = "sodium-chloride",
 			order = "b",
@@ -88,6 +88,7 @@ if cc_settings.cc_resource_sodium_chloride then
 --			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
 		},
 		{
+			starting_area = false,
 			base_density = 6,
 			regular_rq_factor_multiplier = 1.10,
 			starting_rq_factor_multiplier = 1.2,
@@ -96,7 +97,7 @@ if cc_settings.cc_resource_sodium_chloride then
 end
 
 if cc_settings.cc_resource_aluminium_ore then
-	bcm_resource(
+	cc_resource(
 		{
 			name = "aluminium-ore",
 			order = "b",
@@ -109,6 +110,7 @@ if cc_settings.cc_resource_aluminium_ore then
 --			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
 		},
 		{
+			starting_area = false,
 			base_density = 6,
 			regular_rq_factor_multiplier = 1.10,
 			starting_rq_factor_multiplier = 1.2,
@@ -117,7 +119,7 @@ if cc_settings.cc_resource_aluminium_ore then
 end
 
 if cc_settings.cc_resource_titanium_ore then
-	bcm_resource(
+	cc_resource(
 		{
 			name = "titanium-ore",
 			order = "b",
@@ -130,6 +132,7 @@ if cc_settings.cc_resource_titanium_ore then
 --			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
 		},
 		{
+			starting_area = false,
 			base_density = 6,
 			regular_rq_factor_multiplier = 1.10,
 			starting_rq_factor_multiplier = 1.2,

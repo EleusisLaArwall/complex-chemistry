@@ -66,6 +66,13 @@ data:extend({
 	},
 	{
 		type = "bool-setting",
+		name = "cc-hide-chemical-intermediates-from-player-crafting",
+		setting_type = "startup",
+		default_value = cc_defaults.cc_hide_chemical_intermediates_from_player_crafting,
+		order = "i[recipe]-i"
+	},
+	{
+		type = "bool-setting",
 		name = "cc-enable-oil-refinement-overhaul",
 		setting_type = "startup",
 		default_value = cc_defaults.cc_enable_oil_refinement_overhaul,
@@ -79,6 +86,18 @@ data:extend({
 		order = "v[setting]-f"
 	}
 })
+
+if mods["alloy-smelting"] then
+	data:extend({
+		{
+			type = "bool-setting",
+			name = "cc-as-hide-electric-kiln",
+			setting_type = "startup",
+			default_value = cc_defaults.cc_as_hide_electric_kiln,--false,
+			order = "m[mods]-c[alloy-smelting]"
+		}
+	})
+end
 
 --Full Control Settings
 data:extend({

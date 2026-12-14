@@ -242,7 +242,7 @@ data:extend(
 			emissions_per_minute = { pollution = 2 }
 		},
 		energy_usage = "290kW",
-		crafting_categories = {"kiln-smelting-with-fluid"},
+		crafting_categories = {"kiln-smelting", "kiln-smelting-with-fluid"},
 		fluid_boxes =
 		{
 			{

@@ -39,6 +39,7 @@ data:extend(
 		allow_productivity = true,
 		enabled = false,
 		hidden = cc_settings.cc_resource_sodium_chloride,
+		hide_from_player_crafting = cc_settings.cc_hide_chemical_intermediates_from_player_crafting,
 		crafting_machine_tint =
 		{
 			primary = {0.75, 0.94, 1.00, 1.00},--	#BFEFFF	light blue1
@@ -73,7 +74,7 @@ data:extend(
 		subgroup = "fluid-recipes",
 --		order = "f[chemistry]-c[chlorine-gas]",
 		order = "d[complex-chemistry]-c[sodium-chloride-electrolysis]",
-		crafting_machine_tint =--	CHANGE ME !!!
+		crafting_machine_tint =
 		{
 			primary = {0.30, 0.74, 0.20, 1.00},--	#4DBD33	grass
 			--primary = {0.74, 0.93, 0.57, 1.00},--	#BCED91	green mist
@@ -89,27 +90,32 @@ data:extend(
 		name = "cc-sodium-hydroxide",
 --		icon = "__complex-chemistry__/graphics/icons/sodium-hydroxide.png",
 		categories = {"chemistry"},--ADD "cryogenics"
-		energy_required = 2,
+		energy_required = cc_settings.cc_fc_sodium_chloride_electrolysis_signal_lightning_amount,
 		emissions_multiplier = 3,
 		ingredients = {
-			{type="item", name="cc-sodium-chloride", amount=2},
-			{type="fluid", name="water", amount=30}
+			{type="item", name="cc-sodium-chloride", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_chloride_amount},
+			{type="fluid", name="water", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_water_amount},
 		},
 		results = {
-			{type="item", name="cc-sodium-hydroxide", amount=2}
+			{type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_sodium_chloride_electrolysis_sodium_hydroxide_amount},
 		},
 		main_product = "cc-sodium-hydroxide",
 		allow_productivity = true,
 		enabled = false,
-		subgroup = "fluid-recipes",
-		--		order = "f[chemistry]-d[sodium-hydroxide]",
-		order = "d[complex-chemistry]-d[sodium-hydroxide]",
-		crafting_machine_tint =--	CHANGE ME !!!
+		hide_from_player_crafting = cc_settings.cc_hide_chemical_intermediates_from_player_crafting,
+		--subgroup = "fluid-recipes",
+		--order = "f[chemistry]-d[sodium-hydroxide]",
+		--order = "d[complex-chemistry]-d[sodium-hydroxide]",
+		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.30, 0.74, 0.20, 1.00},--	#4DBD33	grass
+			--primary = {0.74, 0.93, 0.57, 1.00},--	#BCED91	green mist
+			--primary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			secondary = {1.00, 1.00, 1.00, 1.00},--	#FFFFFF	white
+			tertiary = {0.96, 0.96, 0.96, 1.00}, --	#F5F5F5	whitesmoke
+			quaternary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			--quaternary = {0.80, 1.00, 0.80, 1.00},--	#CCFFCC	offwhitegreen
+			--quaternary = {0.39, 0.82, 0.96, 1.00},--	#63D1F4	surf
 		}
 	},
 	{
@@ -154,7 +160,8 @@ data:extend(
 		},
 		allow_productivity = true,
 		auto_recycle = false,
-		enabled = false
+		enabled = false,
+		hide_from_player_crafting = cc_settings.cc_hide_chemical_intermediates_from_player_crafting
 	},
 	{
 		type = "recipe",
@@ -202,6 +209,7 @@ data:extend(
 		allow_productivity = true,
 		auto_recycle = false,
 		enabled = false,
+		hide_from_player_crafting = cc_settings.cc_hide_chemical_intermediates_from_player_crafting,
 		crafting_machine_tint =
 		{
 			primary = {0.91, 0.78, 0.65, 1.00},--	#E7C6A5	espresso
@@ -213,7 +221,7 @@ data:extend(
 	{
 		type = "recipe",
 		name = "cc-aluminium-plate",
-		categories = {"kiln-smelting-with-fluid"},
+		categories = {"kiln-smelting"},
 		energy_required = cc_settings.cc_fc_aluminium_plate_signal_lightning_amount,
 		ingredients = {
 --			{type="item", name=cc_settings.cc_coal_ingredient, amount=1}
@@ -253,6 +261,7 @@ data:extend(
 		allow_productivity = true,
 		auto_recycle = false,
 		enabled = false,
+		hide_from_player_crafting = cc_settings.cc_hide_chemical_intermediates_from_player_crafting,
 		crafting_machine_tint =
 		{
 			primary = {0.66, 0.66, 0.66, 1.00}, --	#A9A9A9	darkgray
@@ -511,11 +520,11 @@ if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 			enabled = false,
 			--hidden = not cc_settings.cc_resource_sodium_chloride,
 			crafting_machine_tint =
-			{
-				primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-				secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-				tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-				quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			{--	copy from normal sodium-chloride recipe:
+			primary = {0.75, 0.94, 1.00, 1.00},--	#BFEFFF	light blue1
+			secondary = {1.00, 0.98, 0.80, 1.00},--	#FFFACD	lemonchiffon
+			tertiary = {0.99, 0.96, 0.90, 1.00},--	#FDF5E6	oldlace
+			quaternary = {0.70, 0.53, 0.28, 1.00},--	#B28647	cappuccino
 			}
 		},
 --======================= ALU ======================= ALU ======================= ALU

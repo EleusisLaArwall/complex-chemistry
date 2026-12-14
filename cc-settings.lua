@@ -1,5 +1,4 @@
 local cc_settings = require ("cc-defaults")
-local bc_settings = require ("__basic-chemistry__.bc-settings")
 
 -- Read Mod Settings
 --cc_settings. = settings.startup[""].value
@@ -12,6 +11,7 @@ cc_settings.cc_resource_sodium_chloride = settings.startup["cc-resource-sodium-c
 cc_settings.cc_resource_aluminium_ore = settings.startup["cc-resource-aluminium-ore"].value
 cc_settings.cc_resource_titanium_ore = settings.startup["cc-resource-titanium-ore"].value
 cc_settings.cc_enable_recipe_sodium_hydroxide_neutralization = settings.startup["cc-enable-recipe-sodium-hydroxide-neutralization"].value
+cc_settings.cc_hide_chemical_intermediates_from_player_crafting = settings.startup["cc-hide-chemical-intermediates-from-player-crafting"].value
 cc_settings.cc_fc_overwrite = settings.startup["cc-fc-overwrite"].value
 
 --	Default scale = 1 cloud-based icons
@@ -22,8 +22,14 @@ if string.find(cc_settings.cc_hydrogen_gas_icon, "cloud") then
 	cc_settings.cc_hydrogen_gas_icon_scale = 1.2
 end
 
+--	Alloy Smelting
+if mods["alloy-smelting"] then
+	cc_settings.cc_as_hide_electric_kiln = settings.startup["cc-as-hide-electric-kiln"].value
+end
+
 --	Basic Chemistry
 if mods["basic-chemistry"] then
+	local bc_settings = require ("__basic-chemistry__.bc-settings")
 	if bc_settings.bc_natural_gas then
 		cc_settings.cc_advanced_crude_oil_processing_gas_icon_path = "__basic-chemistry__/graphics/icons/natural-gas.png"
 	end

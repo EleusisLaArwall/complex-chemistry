@@ -172,6 +172,38 @@ if cc_settings.cc_fc_chemical_science_pack_sodium_hydroxide_amount > 0 then
 	frep.add_ingredient("chemical-science-pack", {type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_chemical_science_pack_sodium_hydroxide_amount})
 end
 
+-- COMBAT
+-- rocket: 2 iron-plate → 1 aluminium-plate
+frep.remove_ingredient("rocket", "iron-plate")
+if cc_settings.cc_fc_rocket_iron_plate_amount > 0 then
+	frep.add_ingredient("rocket", {type="item", name="iron-plate", amount=cc_settings.cc_fc_rocket_iron_plate_amount})
+end
+if cc_settings.cc_fc_rocket_aluminium_plate_amount > 0 then
+	frep.add_ingredient("rocket", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_rocket_aluminium_plate_amount})
+end
+-- poison-capsule: 10 coal → 30 chlorine-gas
+frep.remove_ingredient("poison-capsule", "coal")
+if cc_settings.cc_fc_poison_capsule_coal_amount > 0 then
+	frep.add_ingredient("poison-capsule", {type="item", name="coal", amount=cc_settings.cc_fc_poison_capsule_coal_amount})
+end
+if cc_settings.cc_fc_poison_capsule_chlorine_gas_amount > 0 then
+	frep.replace_category("poison-capsule", "crafting", "crafting-with-fluid")
+	frep.add_ingredient("poison-capsule", {type="fluid", name="cc-chlorine-gas", amount=cc_settings.cc_fc_poison_capsule_chlorine_gas_amount})
+end
+-- slowdown-capsule: 5 coal → 5 sodium-hydroxide
+frep.remove_ingredient("slowdown-capsule", "coal")
+if cc_settings.cc_fc_slowdown_capsule_coal_amount > 0 then
+	frep.add_ingredient("slowdown-capsule", {type="item", name="coal", amount=cc_settings.cc_fc_slowdown_capsule_coal_amount})
+end
+if cc_settings.cc_fc_slowdown_capsule_sodium_hydroxide_amount > 0 then
+	frep.add_ingredient("slowdown-capsule", {type="item", name="cc-sodium-hydroxide", amount=cc_settings.cc_fc_slowdown_capsule_sodium_hydroxide_amount})
+end
+-- artillery-turret: +20 titanium-plate
+frep.remove_ingredient("artillery-turret", "cc-titanium-plate")
+if cc_settings.cc_fc_artillery_turret_titanium_plate_amount > 0 then
+	frep.add_ingredient("artillery-turret", {type="item", name="cc-titanium-plate", amount=cc_settings.cc_fc_artillery_turret_titanium_plate_amount})
+end
+
 if cc_settings.cc_enable_oil_refinement_overhaul then
 	data.raw.recipe["basic-oil-processing"].hidden = true
 	data.raw.recipe["advanced-oil-processing"].hidden = true
@@ -181,6 +213,14 @@ end
 -- ==========
 --    MODS
 -- ==========
+-- ALLOY SMELTING
+if mods["alloy-smelting"] then
+	if settings.startup["alloy-smelting-create-kilns"].value and cc_settings.cc_as_hide_electric_kiln then
+		data.raw.recipe["electric-kiln"].hidden = true
+		data.raw.item["electric-kiln"].hidden = true
+		data.raw["assembling-machine"]["electric-kiln"].hidden = true
+	end
+end
 -- BASIC CHEMISTRY
 if mods["basic-chemistry"] then
 	local bc_settings = require ("__basic-chemistry__.bc-settings")

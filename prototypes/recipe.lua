@@ -41,10 +41,10 @@ data:extend(
 		hidden = cc_settings.cc_resource_sodium_chloride,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.75, 0.94, 1.00, 1.00},--	#BFEFFF	light blue1
+			secondary = {1.00, 0.98, 0.80, 1.00},--	#FFFACD	lemonchiffon
+			tertiary = {0.99, 0.96, 0.90, 1.00},--	#FDF5E6	oldlace
+			quaternary = {0.70, 0.53, 0.28, 1.00},--	#B28647	cappuccino
 		}
 	},
 	{
@@ -75,10 +75,13 @@ data:extend(
 		order = "d[complex-chemistry]-c[sodium-chloride-electrolysis]",
 		crafting_machine_tint =--	CHANGE ME !!!
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.30, 0.74, 0.20, 1.00},--	#4DBD33	grass
+			--primary = {0.74, 0.93, 0.57, 1.00},--	#BCED91	green mist
+			--primary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			secondary = {1.00, 1.00, 1.00, 1.00},--	#FFFFFF	white
+			tertiary = {0.96, 0.96, 0.96, 1.00}, --	#F5F5F5	whitesmoke
+			quaternary = {0.80, 1.00, 0.80, 1.00},--	#CCFFCC	offwhitegreen
+			--quaternary = {0.39, 0.82, 0.96, 1.00},--	#63D1F4	surf
 		}
 	},
 	{
@@ -126,6 +129,7 @@ data:extend(
 		main_product = "steam",
 		allow_productivity = true,
 		enabled = false,
+		hidden = not cc_settings.cc_enable_recipe_sodium_hydroxide_neutralization,
 		subgroup = "fluid-recipes",
 		--		order = "f[chemistry]-e[sodium-hydroxide-neutralization]",
 		order = "d[complex-chemistry]-f[sodium-hydroxide-neutralization]",
@@ -172,10 +176,11 @@ data:extend(
 		order = "d[complex-chemistry]-i[hydrogen-gas-from-sodium]",
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.75, 0.75, 0.75, 1.00},--	#C0C0C0	silver
+			secondary = {1.00, 1.00, 1.00, 1.00},--	#FFFFFF	white
+			tertiary = {0.75, 0.75, 0.75, 1.00},--	#C0C0C0	silver
+			quaternary = {0.75, 0.94, 1.00, 1.00},--	#BFEFFF	light blue1
+			--quaternary = {0.39, 0.82, 0.96, 1.00},--	#63D1F4	surf
 		},
 	},
 --======================= ALU ======================= ALU ======================= ALU
@@ -199,10 +204,10 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.91, 0.78, 0.65, 1.00},--	#E7C6A5	espresso
+			secondary = {1.00, 0.98, 0.94, 1.00},--	#FFFAF0	floralwhite
+			tertiary = {0.75, 0.75, 0.75, 1.00},--	#C0C0C0	silver
+			quaternary = {0.39, 0.72, 1.00, 1.00},--	#63B8FF	steelblue1
 		}
 	},
 	{
@@ -223,8 +228,9 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {0.93, 0.74, 0.57},
+			primary = {1.00, 0.98, 0.94, 1.00},--	#FFFAF0	floralwhite
+			secondary = {0.91, 0.78, 0.65, 1.00},--	#E7C6A5	espresso
+			--secondary = {0.93, 0.74, 0.57},
 		}
 	},
 --======================= TITAN ======================= TITAN ======================= TITAN
@@ -249,10 +255,12 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.66, 0.66, 0.66, 1.00}, --	#A9A9A9	darkgray
+			secondary = {0.83, 0.83, 0.83, 1.00}, --	#D3D3D3	lightgray
+			tertiary = {1.00, 1.00, 0.67, 1.00}, --	#FFFFAA	popcornyellow
+			--tertiary = {0.98, 0.93, 0.36, 1.00}, --	#FBEC5D	corn
+			quaternary = {0.72, 0.45, 0.20, 1.00}, --	#B87333	copper
+			--quaternary = {0.97, 0.46, 0.19, 1.00}, --	#F87531	orange crush
 		}
 	},
 	{
@@ -278,10 +286,13 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.66, 0.66, 0.66, 1.00}, --	#A9A9A9	darkgray
+			--secondary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			--secondary = {0.74, 0.93, 0.57, 1.00},--	#BCED91	green mist
+			secondary = {0.30, 0.74, 0.20, 1.00},--	#4DBD33	grass
+			--tertiary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			tertiary = {0.74, 0.93, 0.57, 1.00},--	#BCED91	green mist
+			quaternary = {0.00, 0.00, 0.00, 1.00}, -- #000000	black
 		}
 	},
 	{
@@ -303,8 +314,10 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {0.74, 0.93, 0.57},
+			--primary = {0.30, 0.74, 0.20, 1.00},--	#4DBD33	grass
+			primary = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
+			secondary = {1.00, 1.00, 1.00, 1.00},--	#FFFFFF	white
+			--secondary = {0.74, 0.93, 0.57},
 		}
 	},
 --======================= MISC ======================= MISC ======================= MISC
@@ -334,10 +347,10 @@ data:extend(
 		enabled = false,
 		crafting_machine_tint =
 		{
-			primary = {r = 1.000, g = 1.000, b = 1.000, a = 1.000}, -- #fefeffff
-			secondary = {r = 0.271, g = 0.271, b = 0.271, a = 1.000}, -- #c4c4c4ff
-			tertiary = {r = 0.068, g = 0.065, b = 0.062, a = 1.000}, -- #c3a9c2ff
-			quaternary = {r = 0.000, g = 0.000, b = 0.000, a = 1.000}, -- #000000ff
+			primary = {0.768, 0.631, 0.768, 1.000},
+			secondary = {0.659, 0.592, 0.678, 1.000},
+			tertiary = {1.00, 1.00, 1.00, 1.00},--	#FFFFFF	white
+			quaternary = {0.00, 0.00, 0.00, 1.00}, -- #000000	black
 		}
 	}
 }

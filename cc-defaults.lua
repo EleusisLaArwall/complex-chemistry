@@ -3,7 +3,6 @@ local cc_defaults = {
 --	cc_simple_mode = false,--boolean
 --	cc_coal_amount = "default",--string
 --	cc_fc_syn_gas_coal = 1,--value
-	cc_enable_oil_refinement_overhaul = false,
 	cc_chlorine_gas_icon = "atoms",
 	cc_chlorine_gas_icon_scale = 1,
 	cc_hydrogen_gas_icon = "atoms",
@@ -12,14 +11,10 @@ local cc_defaults = {
 	cc_resource_sodium_chloride = false,
 	cc_resource_aluminium_ore = false,
 	cc_resource_titanium_ore = false,
-	cc_enriched_aluminium_ore_ingredient = "iron-ore",
-	cc_enriched_titanium_ore_ingredient = "copper-ore",
-	cc_coal_ingredient = "coal",
-	cc_petroleum_gas_icon_scale = 1,
-	cc_petroleum_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
-	cc_advanced_crude_oil_processing_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
+	cc_enable_oil_refinement_overhaul = false,
+	cc_enable_recipe_sodium_hydroxide_neutralization = false,
 	cc_fc_overwrite = false,
---	FC
+-- ================================================== Full Control
 	cc_fc_roboport_steel_plate_scale = 2/3,
 	cc_fc_roboport_steel_plate_amount = 30,
 	cc_fc_roboport_aluminium_plate_amount = 30,
@@ -101,6 +96,13 @@ local cc_defaults = {
 	cc_fc_titanium_plate_titanium_plate_amount = 1,
 	cc_fc_titanium_plate_sodium_chloride_amount = 1,
 	cc_fc_titanium_plate_signal_lightning_amount = 32,--6
+-- ================================================== non mod settings
+	cc_enriched_aluminium_ore_ingredient = "iron-ore",
+	cc_enriched_titanium_ore_ingredient = "copper-ore",
+	cc_coal_ingredient = "coal",
+	cc_petroleum_gas_icon_scale = 1,
+	cc_petroleum_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
+	cc_advanced_crude_oil_processing_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",
 }
 
 return cc_defaults

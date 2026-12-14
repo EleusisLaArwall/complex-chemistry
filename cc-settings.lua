@@ -11,6 +11,7 @@ cc_settings.cc_titanium_tetrachloride_icon = settings.startup["cc-titanium-tetra
 cc_settings.cc_resource_sodium_chloride = settings.startup["cc-resource-sodium-chloride"].value
 cc_settings.cc_resource_aluminium_ore = settings.startup["cc-resource-aluminium-ore"].value
 cc_settings.cc_resource_titanium_ore = settings.startup["cc-resource-titanium-ore"].value
+cc_settings.cc_enable_recipe_sodium_hydroxide_neutralization = settings.startup["cc-enable-recipe-sodium-hydroxide-neutralization"].value
 cc_settings.cc_fc_overwrite = settings.startup["cc-fc-overwrite"].value
 
 --	Default scale = 1 cloud-based icons

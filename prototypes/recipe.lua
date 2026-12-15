@@ -24,7 +24,7 @@ data:extend(
 		type = "recipe",
 		name = "cc-sodium-chloride",
 		categories = {"chemistry"},--ADD "cryogenics"
-		order = "h[chem]-c[salt-ore]-b[sodium-chloride-from-stone]",
+--		order = "h[chem]-c[salt-ore]-b[sodium-chloride-from-stone]",
 		energy_required = cc_settings.cc_fc_sodium_chloride_signal_lightning_amount,
 		ingredients = {
 			{type="item", name="stone", amount=cc_settings.cc_fc_sodium_chloride_stone_amount},
@@ -504,7 +504,7 @@ if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 			type = "recipe",
 			name = "cc-sodium-chloride-from-sand",
 			categories = {"chemistry"},--ADD "cryogenics"
-			order = "h[chem]-c[salt-ore]-c[sodium-chloride-from-sand]",
+			order = "h[chemistry]-c[sodium-chloride]-c[from-sand]",
 			factoriopedia_alternative = "cc-sodium-chloride",
 			energy_required = 1,
 			ingredients = {

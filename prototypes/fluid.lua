@@ -17,7 +17,7 @@ data:extend(
 		visualization_color = {0.96, 0.96, 0.96, 1.00}, --	#F5F5F5	whitesmoke
 		icon = "__complex-chemistry__/graphics/icons/fluid/hydrogen-gas-" .. cc_settings.cc_chlorine_gas_icon .. ".png",
 --		order = "a[fluid]-d[chemicals]-g[gas]-b[hydrogen-gas]"
-		order = "a[fluid]-c[complex-chemistry]-g[gas]-b[hydrogen-gas]"
+		order = "a[fluid]-c[complex-chemistry]-c[hydrogen-gas]"
 	},
 	{
 		type = "fluid",
@@ -33,7 +33,7 @@ data:extend(
 		visualization_color = {0.51, 0.96, 0.17, 1.00},--	#83F52C	neon green
 		icon = "__complex-chemistry__/graphics/icons/fluid/chlorine-gas-" .. cc_settings.cc_hydrogen_gas_icon .. ".png",
 		--		order = "a[fluid]-d[chemicals]-g[gas]-f[chlorine-gas]"
-		order = "a[fluid]-c[complex-chemistry]-g[gas]-f[chlorine-gas]"
+		order = "a[fluid]-c[complex-chemistry]-f[chlorine-gas]"
 	},
 	{
 		type = "fluid",
@@ -48,7 +48,7 @@ data:extend(
 		visualization_color = {0.28, 0.44, 0.33, 1.00},--	#487153	scotland pound
 		icon = "__complex-chemistry__/graphics/icons/fluid/titanium-tetrachloride-" .. cc_settings.cc_titanium_tetrachloride_icon .. ".png",
 		--		order = "a[fluid]-d[chemicals]-g[lqd]-m[titanium-tetrachloride]"
-		order = "a[fluid]-c[complex-chemistry]-l[lqd]-m[titanium-tetrachloride]"
+		order = "a[fluid]-c[complex-chemistry]-m[titanium-tetrachloride]"
 	},
 -- 	{
 -- 		type = "fluid",

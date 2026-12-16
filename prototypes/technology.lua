@@ -1,10 +1,14 @@
 data:extend({
 	{
 		type = "technology",
-		name = "cc-electrolysis",
-		icon = "__complex-chemistry__/graphics/technology/sodium-chloride-tech.png",
+		name = "cc-complex-chemistry",
+		icon = "__complex-chemistry__/graphics/technology/complex-chemistry.png",
 		icon_size = 256,
 		effects = {
+			{
+				type="unlock-recipe",
+				recipe="chemical-plant"
+			},
 			{
 				type="unlock-recipe",
 				recipe="cc-sodium-chloride"
@@ -34,7 +38,7 @@ data:extend({
 				recipe="cc-solid-fuel-from-hydrogen-gas"
 			}
 		},
-		prerequisites = {"oil-processing"},
+		prerequisites = {"fluid-handling"},--oil-processing
 		unit = {
 			count = 100,
 			ingredients = {
@@ -46,8 +50,8 @@ data:extend({
 	},
 	{
 		type = "technology",
-		name = "cc-aluminium",
-		icon = "__complex-chemistry__/graphics/technology/material-processing-aluminium.png",
+		name = "cc-chemical-material-processing",
+		icon = "__complex-chemistry__/graphics/technology/chemical-material-processing.png",--material-processing-aluminium.png",
 		icon_size = 256,
 		effects = {
 			{
@@ -61,24 +65,7 @@ data:extend({
 			{
 				type="unlock-recipe",
 				recipe="cc-aluminium-plate"
-			}
-		},
-		prerequisites = {"advanced-circuit", "advanced-material-processing"},
-		unit = {
-			count = 200,
-			ingredients = {
-				{"automation-science-pack", 1},
-				{"logistic-science-pack", 1}
 			},
-			time = 30
-		}
-	},
-	{
-		type = "technology",
-		name = "cc-titanium",
-		icon = "__complex-chemistry__/graphics/technology/material-processing-titanium.png",
-		icon_size = 256,
-		effects = {
 			{
 				type="unlock-recipe",
 				recipe="cc-enriched-titanium-ore"
@@ -92,15 +79,44 @@ data:extend({
 				recipe="cc-titanium-plate"
 			}
 		},
-		prerequisites = {"cc-aluminium", "chemical-science-pack"},
+		prerequisites = {"cc-complex-chemistry", "advanced-circuit", "advanced-material-processing"},
 		unit = {
-			count = 250,
+			count = 200,
 			ingredients = {
 				{"automation-science-pack", 1},
-				{"logistic-science-pack", 1},
-				{"chemical-science-pack", 1}
+				{"logistic-science-pack", 1}
 			},
 			time = 30
 		}
-	}
+	},
+-- 	{
+-- 		type = "technology",
+-- 		name = "cc-titanium",
+-- 		icon = "__complex-chemistry__/graphics/technology/material-processing-titanium.png",
+-- 		icon_size = 256,
+-- 		effects = {
+-- 			{
+-- 				type="unlock-recipe",
+-- 				recipe="cc-enriched-titanium-ore"
+-- 			},
+-- 			{
+-- 				type="unlock-recipe",
+-- 				recipe="cc-titanium-tetrachloride"
+-- 			},
+-- 			{
+-- 				type="unlock-recipe",
+-- 				recipe="cc-titanium-plate"
+-- 			}
+-- 		},
+-- 		prerequisites = {"cc-aluminium", "chemical-science-pack"},
+-- 		unit = {
+-- 			count = 250,
+-- 			ingredients = {
+-- 				{"automation-science-pack", 1},
+-- 				{"logistic-science-pack", 1},
+-- 				{"chemical-science-pack", 1}
+-- 			},
+-- 			time = 30
+-- 		}
+-- 	}
 })

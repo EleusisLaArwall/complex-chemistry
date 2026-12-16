@@ -80,6 +80,13 @@ data:extend({
 	},
 	{
 		type = "bool-setting",
+		name = "cc-enable-tech-prerequisites",
+		setting_type = "startup",
+		default_value = cc_defaults.cc_enable_tech_prerequisites,--false,
+		order = "m[misc]-c"
+	},
+	{
+		type = "bool-setting",
 		name = "cc-fc-overwrite",
 		setting_type = "startup",
 		default_value = cc_defaults.cc_fc_overwrite,--false,

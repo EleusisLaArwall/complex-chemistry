@@ -7,10 +7,14 @@ local ftech = require("__fdsl__.lib.technology")
 local cc_settings = require ("cc-settings")
 
 -- Prereqs
-ftech.add_prereq("plastics", "cc-electrolysis")
-ftech.add_prereq("battery", "cc-aluminium")
-ftech.add_prereq("solar-energy", "cc-aluminium")
-ftech.add_prereq("low-density-structure", "cc-titanium")
+if cc_settings.cc_enable_tech_prerequisites then
+	ftech.add_prereq("plastics", "cc-complex-chemistry")
+	ftech.add_prereq("sulfur-processing", "cc-complex-chemistry")
+	ftech.add_prereq("solar-energy", "cc-chemical-material-processing")
+	ftech.add_prereq("battery", "cc-chemical-material-processing")
+	ftech.add_prereq("low-density-structure", "cc-chemical-material-processing")
+	ftech.add_prereq("rocketry", "cc-chemical-material-processing")
+end
 
 if cc_settings.cc_enable_oil_refinement_overhaul then
 	ftech.add_unlock("oil-processing", "cc-basic-crude-oil-processing")
@@ -20,9 +24,13 @@ if cc_settings.cc_enable_oil_refinement_overhaul then
 end
 
 if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
-	ftech.add_unlock("cc-electrolysis", "cc-sodium-chloride-from-sand")
-	ftech.add_unlock("cc-aluminium", "cc-crushed-aluminium-ore")
-	ftech.add_unlock("cc-titanium", "cc-crushed-titanium-ore")
+	ftech.add_unlock("cc-complex-chemistry", "cc-sodium-chloride-from-sand")
+	ftech.add_unlock("cc-chemical-material-processing", "cc-crushed-aluminium-ore")
+	ftech.add_unlock("cc-chemical-material-processing", "cc-crushed-titanium-ore")
+end
+
+if mods["basic-chemistry"] then
+	ftech.add_prereq("cc-complex-chemistry", "bc-basic-chemistry")
 end
 
 if mods["space-age"] then

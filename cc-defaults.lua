@@ -14,6 +14,7 @@ local cc_defaults = {
 	cc_enable_oil_refinement_overhaul = false,
 	cc_enable_recipe_sodium_hydroxide_neutralization = false,
 	cc_hide_chemical_intermediates_from_player_crafting = false,
+	cc_enable_tech_prerequisites = false,
 	cc_fc_overwrite = false,
 -- ================================================== Mods
 	cc_as_hide_electric_kiln = false,

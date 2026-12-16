@@ -12,6 +12,7 @@ cc_settings.cc_resource_aluminium_ore = settings.startup["cc-resource-aluminium-
 cc_settings.cc_resource_titanium_ore = settings.startup["cc-resource-titanium-ore"].value
 cc_settings.cc_enable_recipe_sodium_hydroxide_neutralization = settings.startup["cc-enable-recipe-sodium-hydroxide-neutralization"].value
 cc_settings.cc_hide_chemical_intermediates_from_player_crafting = settings.startup["cc-hide-chemical-intermediates-from-player-crafting"].value
+cc_settings.cc_enable_tech_prerequisites = settings.startup["cc-enable-tech-prerequisites"].value
 cc_settings.cc_fc_overwrite = settings.startup["cc-fc-overwrite"].value
 
 --	Default scale = 1 cloud-based icons

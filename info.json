@@ -1,6 +1,6 @@
 {
 	"name": "complex-chemistry",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"title": "Complex Chemistry",
 	"author": "EleusisLaArwall",
 	"homepage": "",
@@ -14,8 +14,7 @@
 		"? crushing-industry",
 		"? enriching-industry",
 		"fdsl",
-		"? full-control",
-		"? aai-industry"
+		"? full-control"
 	]
 }
 

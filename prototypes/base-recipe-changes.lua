@@ -3,41 +3,13 @@ local cc_settings = require ("cc-settings")
 
 local frep = require("__fdsl__.lib.recipe")
 
--- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
--- 	production_type = "output",
--- 	pipe_covers = pipecoverspictures(),
--- 	volume = 1000,
--- 	pipe_connections =
--- 	{
--- 		{
--- 			flow_direction="input-output",
--- 			direction = defines.direction.west,
--- 			position = {-2, -1}
--- 		}
--- 	}
--- }
--- )
--- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
--- 	production_type = "output",
--- 	pipe_covers = pipecoverspictures(),
--- 	volume = 1000,
--- 	pipe_connections =
--- 	{
--- 		{
--- 			flow_direction="input-output",
--- 			direction = defines.direction.east,
--- 			position = {2, -1}
--- 		}
--- 	}
--- }
--- )
-
--- Iron → Tin | 2 → 1
 -- Steel → Aluminium plate | 1 → 2
 -- Iron → Aluminium plate | 5 → 2
 -- Gear → Aluminium plate | 5 → 4
--- Copper → Lead | 2 → 1
 -- Copper → Titanium | 5 → 1
+
+-- Iron → Tin | 2 → 1
+-- Copper → Lead | 2 → 1
 
 --frep.add_ingredient("", {type="item", name="", amount=})
 
@@ -50,15 +22,6 @@ end
 if cc_settings.cc_fc_roboport_aluminium_plate_amount > 0 then
 	frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_roboport_aluminium_plate_amount})
 end
--- if cc_settings.cc_fc_roboport_steel_plate_scale > 0 then
--- 	frep.scale_ingredient("roboport", "steel-plate", {amount=cc_settings.cc_fc_roboport_steel_plate_scale})
--- else
--- 	frep.remove_ingredient("roboport", "steel-plate")
--- end
--- if cc_settings.cc_fc_roboport_aluminium_plate_amount > 0 then
--- 	frep.add_ingredient("roboport", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_roboport_aluminium_plate_amount})
--- end
-
 
 -- PRODUCTION
 -- Solar panel: 5 Steel plate → 10 Aluminium plate
@@ -93,7 +56,6 @@ end
 if cc_settings.cc_fc_steam_turbine_aluminium_plate_amount > 0 then
 	frep.add_ingredient("steam-turbine", {type="item", name="cc-aluminium-plate", amount=cc_settings.cc_fc_steam_turbine_aluminium_plate_amount})
 end
-
 -- Rocket silo: 1000 Steel → 500 Steel + 500 Aluminium + 100 Titanium
 frep.remove_ingredient("rocket-silo", "steel-plate")
 if cc_settings.cc_fc_rocket_silo_steel_plate_amount > 0 then
@@ -273,3 +235,32 @@ if mods["space-age"] then
 	data.raw.recipe["casting-low-density-structure"].icon = "__complex-chemistry__/graphics/icons/casting-low-density-structure.png"
 end
 
+
+-- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
+-- 	production_type = "output",
+-- 	pipe_covers = pipecoverspictures(),
+-- 	volume = 1000,
+-- 	pipe_connections =
+-- 	{
+-- 		{
+-- 			flow_direction="input-output",
+-- 			direction = defines.direction.west,
+-- 			position = {-2, -1}
+-- 		}
+-- 	}
+-- }
+-- )
+-- table.insert(data.raw["assembling-machine"]["oil-refinery"].fluid_boxes , {
+-- 	production_type = "output",
+-- 	pipe_covers = pipecoverspictures(),
+-- 	volume = 1000,
+-- 	pipe_connections =
+-- 	{
+-- 		{
+-- 			flow_direction="input-output",
+-- 			direction = defines.direction.east,
+-- 			position = {2, -1}
+-- 		}
+-- 	}
+-- }
+-- )

@@ -8,12 +8,12 @@
 	"factorio_version": "2.1",
 	"dependencies": [
 		"base >= 1.0",
+		"fdsl",
 		"? space-age",
 		"? alloy-smelting",
 		"? basic-chemistry",
 		"? crushing-industry",
 		"? enriching-industry",
-		"fdsl",
 		"? full-control"
 	]
 }

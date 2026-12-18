@@ -1,5 +1,3 @@
---local util = require("__enriching-industry__.api")
-
 -- Complex Chemistry Mod Settings
 local cc_settings = require ("cc-settings")
 

@@ -56,12 +56,6 @@ if mods["crushing-industry"] then
 end
 
 -- Read Full Control Mod Settings (unless defaults is checked)
---if not cc_settings.cc_overwrite then
---	cc_settings. = settings.startup[""].value
---	if mods["aai-industry"] then
---		cc_settings. = settings.startup[""].value
---	end
---end
 if not cc_settings.cc_fc_overwrite then
 --	cc_settings.cc_fc_roboport_steel_plate_scale = settings.startup["cc-fc-roboport-steel-plate-scale"].value
 	cc_settings.cc_fc_roboport_steel_plate_amount = settings.startup["cc-fc-roboport-steel-plate-amount"].value

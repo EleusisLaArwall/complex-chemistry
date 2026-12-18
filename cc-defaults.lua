@@ -1,8 +1,5 @@
 local cc_defaults = {
 -- ================================================== General settings
---	cc_simple_mode = false,--boolean
---	cc_coal_amount = "default",--string
---	cc_fc_syn_gas_coal = 1,--value
 	cc_chlorine_gas_icon = "atoms",
 	cc_chlorine_gas_icon_scale = 1,
 	cc_hydrogen_gas_icon = "atoms",

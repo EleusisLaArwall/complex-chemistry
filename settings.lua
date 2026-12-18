@@ -4,14 +4,6 @@ local cc_defaults = require ("cc-defaults")
 local cc_full_control = not mods["full-control"]
 
 data:extend({
--- 	{
--- 		type = "string-setting",
--- 		name = "cc-string",
--- 		setting_type = "startup",
--- 		default_value = "default",
--- 		allowed_values = { "default", "copper-ore", "iron-ore" },
--- 		order = "d[map-gen]"
--- 	},
 	{
 		type = "string-setting",
 		name = "cc-chlorine-gas-icon",
@@ -108,17 +100,7 @@ end
 
 --Full Control Settings
 data:extend({
-	--base-recipes
--- 	{
--- 		type = "double-setting",
--- 		name = "cc-fc-roboport-steel-plate-scale",
--- 		setting_type = "startup",
--- 		hidden = cc_full_control,
--- 		default_value = cc_defaults.cc_fc_roboport_steel_plate_scale,
--- 		minimum_value = 0,
--- 		maximum_value = 255,
--- 		order = "x[settings]-fc-i[recipe]-c[base]-a[roboport]-a[steel]"
--- 	},
+--base-recipes
 	{
 		type = "int-setting",
 		name = "cc-fc-roboport-steel-plate-amount",

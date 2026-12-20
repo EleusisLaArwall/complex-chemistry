@@ -14,6 +14,10 @@ if cc_settings.cc_enable_tech_prerequisites then
 	ftech.add_prereq("battery", "cc-chemical-material-processing")
 	ftech.add_prereq("low-density-structure", "cc-chemical-material-processing")
 	ftech.add_prereq("rocketry", "cc-chemical-material-processing")
+	if mods["aai-industry"] then
+		ftech.add_prereq("industrial-furnace", "cc-chemical-material-processing")
+		ftech.add_prereq("electric-engine", "cc-chemical-material-processing")
+	end
 end
 
 if cc_settings.cc_enable_oil_refinement_overhaul then

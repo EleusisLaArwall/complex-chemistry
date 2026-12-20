@@ -141,6 +141,8 @@ if not cc_settings.cc_fc_overwrite then
 end
 
 if cc_settings.cc_resource_aluminium_ore then
+	cc_settings.cc_enriched_aluminium_ore_byproduct_ore = "cc-aluminium-ore"
+	cc_settings.cc_enriched_aluminium_ore_byproduct_crushed = "cc-crushed-aluminium-ore"
 	if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 		cc_settings.cc_enriched_aluminium_ore_ingredient = "cc-crushed-aluminium-ore"
 	else
@@ -148,6 +150,8 @@ if cc_settings.cc_resource_aluminium_ore then
 	end
 end
 if cc_settings.cc_resource_titanium_ore then
+	cc_settings.cc_enriched_titanium_ore_byproduct_ore = "cc-titanium-ore"
+	cc_settings.cc_enriched_titanium_ore_byproduct_crushed = "cc-crushed-titanium-ore"
 	if mods["crushing-industry"] and cc_settings.ci_ore_crushing then
 		cc_settings.cc_enriched_titanium_ore_ingredient = "cc-crushed-titanium-ore"
 	else

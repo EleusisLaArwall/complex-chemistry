@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 21. 12. 2026
+  Features:
+    - Added support for AAI
+    - Added proper support for Crushing Industry
+    - Added proper support for Enriching Industry
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 18. 12. 2026
   Major Features:

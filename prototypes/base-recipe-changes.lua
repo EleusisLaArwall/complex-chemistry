@@ -175,6 +175,14 @@ end
 -- ==========
 --    MODS
 -- ==========
+-- AAI
+if mods["aai-industry"] then
+	frep.add_ingredient("cc-electrochemical-furnace", {type="item", name="steel-furnace", amount=1})
+	frep.add_ingredient("area-mining-drill", {type="item", name="cc-titanium-plate", amount=4})
+	frep.add_ingredient("industrial-furnace", {type="item", name="cc-titanium-plate", amount=4})
+	frep.remove_ingredient("electric-engine-unit", "steel-plate")
+	frep.add_ingredient("electric-engine-unit", {type="item", name="cc-aluminium-plate", amount=4})
+end
 -- ALLOY SMELTING
 if mods["alloy-smelting"] then
 	if settings.startup["alloy-smelting-create-kilns"].value and cc_settings.cc_as_hide_electric_kiln then
@@ -209,6 +217,36 @@ if mods["basic-chemistry"] then
 		end
 		if bc_settings.bc_natural_gas_from_oil then
 			data.raw.recipe["bc-advanced-oil-processing-with-gas"].hidden = true
+		end
+	end
+end
+
+if mods["crushing-industry"] then
+	local ci_big_crusher = settings.startup["crushing-industry-big-crusher"].value
+	if ci_big_crusher then
+		frep.add_ingredient("big-crusher", {type="item", name="cc-titanium-plate", amount=10})
+	end
+end
+
+if mods["enriching-industry"] then
+	local util = require("__enriching-industry__.api")
+	local ei_settings = require ("__enriching-industry__.ei-settings")
+	local ci_ore_crushing = settings.startup["crushing-industry-ore"].value
+	local ci_byproducts = settings.startup["crushing-industry-byproducts"].value
+	if ci_ore_crushing then
+		-- Aluminium & titanium
+		-- Tailing-slurry
+		frep.add_result("cc-enriched-aluminium-ore", {type="fluid", name="ei-tailing-slurry", amount=40, ignored_by_productivity=1000})
+		frep.add_result("cc-enriched-titanium-ore", {type="fluid", name="ei-tailing-slurry", amount=40, ignored_by_productivity=1000})
+		-- Precursor byproducts
+		frep.add_result("cc-enriched-aluminium-ore", EnrichingIndustry.make_washing_byproduct(cc_settings.cc_enriched_aluminium_ore_byproduct_crushed, ei_settings.ei_wash_bonus_primprec, 1, ei_settings.ei_productivity_precursor))
+		frep.add_result("cc-enriched-aluminium-ore", EnrichingIndustry.make_washing_byproduct(cc_settings.cc_enriched_aluminium_ore_byproduct_ore, ei_settings.ei_wash_bonus_secoprec, 1, ei_settings.ei_productivity_precursor))
+		frep.add_result("cc-enriched-titanium-ore", EnrichingIndustry.make_washing_byproduct(cc_settings.cc_enriched_titanium_ore_byproduct_crushed, ei_settings.ei_wash_bonus_primprec, 1, ei_settings.ei_productivity_precursor))
+		frep.add_result("cc-enriched-titanium-ore", EnrichingIndustry.make_washing_byproduct(cc_settings.cc_enriched_titanium_ore_byproduct_ore, ei_settings.ei_wash_bonus_secoprec, 1, ei_settings.ei_productivity_precursor))
+		-- Non-metal byproducts
+		if ci_byproducts and ei_settings.ei_crush_byprod_sand > 0 then
+			frep.add_result("cc-crushed-aluminium-ore", EnrichingIndustry.make_washing_byproduct("sand", ei_settings.ei_crush_byprod_sand), true, 3)
+			frep.add_result("cc-crushed-titanium-ore", EnrichingIndustry.make_washing_byproduct("sand", ei_settings.ei_crush_byprod_sand), true, 3)
 		end
 	end
 end

@@ -1,6 +1,6 @@
 {
 	"name": "complex-chemistry",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"title": "Complex Chemistry",
 	"author": "EleusisLaArwall",
 	"homepage": "",
@@ -10,6 +10,7 @@
 		"base >= 1.0",
 		"fdsl",
 		"? space-age",
+		"? aai-industry",
 		"? alloy-smelting",
 		"? basic-chemistry",
 		"? crushing-industry",

@@ -99,7 +99,11 @@ local cc_defaults = {
 	cc_fc_titanium_plate_signal_lightning_amount = 32,--6
 -- ================================================== non mod settings
 	cc_enriched_aluminium_ore_ingredient = "iron-ore",
+	cc_enriched_aluminium_ore_byproduct_ore = "iron-ore",
+	cc_enriched_aluminium_ore_byproduct_crushed = "crushed-iron-ore",
 	cc_enriched_titanium_ore_ingredient = "copper-ore",
+	cc_enriched_titanium_ore_byproduct_ore = "copper-ore",
+	cc_enriched_titanium_ore_byproduct_crushed = "crushed-copper-ore",
 	cc_coal_ingredient = "coal",
 	cc_petroleum_gas_icon_scale = 1,
 	cc_petroleum_gas_icon_path = "__base__/graphics/icons/fluid/petroleum-gas.png",

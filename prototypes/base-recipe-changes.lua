@@ -226,6 +226,10 @@ if mods["crushing-industry"] then
 	if ci_big_crusher then
 		frep.add_ingredient("big-crusher", {type="item", name="cc-titanium-plate", amount=10})
 	end
+	if cc_settings.ci_ore_crushing and cc_settings.ci_byproducts then
+		frep.add_result("cc-crushed-aluminium-ore", CrushingIndustry.make_crushing_byproduct("sand", CrushingIndustry.FLAVOR_BYPRODUCT), false)
+		frep.add_result("cc-crushed-titanium-ore", CrushingIndustry.make_crushing_byproduct("sand", CrushingIndustry.FLAVOR_BYPRODUCT), false)
+	end
 end
 
 if mods["enriching-industry"] then
@@ -245,7 +249,9 @@ if mods["enriching-industry"] then
 		frep.add_result("cc-enriched-titanium-ore", EnrichingIndustry.make_washing_byproduct(cc_settings.cc_enriched_titanium_ore_byproduct_ore, ei_settings.ei_wash_bonus_secoprec, 1, ei_settings.ei_productivity_precursor))
 		-- Non-metal byproducts
 		if ci_byproducts and ei_settings.ei_crush_byprod_sand > 0 then
+			frep.remove_result("cc-crushed-aluminium-ore", "sand")
 			frep.add_result("cc-crushed-aluminium-ore", EnrichingIndustry.make_washing_byproduct("sand", ei_settings.ei_crush_byprod_sand), true, 3)
+			frep.remove_result("cc-crushed-titanium-ore", "sand")
 			frep.add_result("cc-crushed-titanium-ore", EnrichingIndustry.make_washing_byproduct("sand", ei_settings.ei_crush_byprod_sand), true, 3)
 		end
 	end

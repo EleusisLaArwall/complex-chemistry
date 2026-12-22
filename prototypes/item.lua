@@ -113,7 +113,7 @@ data:extend(
 		drop_sound = item_sounds.resource_inventory_move,
 		stack_size = 100,
 		weight = 2 * kg,
-		hidden = not cc_settings.cc_resource_aluminium_ore or not mods["crushing-industry"]
+		hidden = not cc_settings.cc_resource_aluminium_ore or not mods["crushing-industry"] or not cc_settings.ci_ore_crushing
 	},
 	{
 		type = "item",
@@ -185,7 +185,7 @@ data:extend(
 		drop_sound = item_sounds.resource_inventory_move,
 		stack_size = 100,
 		weight = 2 * kg,
-		hidden = not cc_settings.cc_resource_titanium_ore or not mods["crushing-industry"]
+		hidden = not cc_settings.cc_resource_titanium_ore or not mods["crushing-industry"] or not cc_settings.ci_ore_crushing
 	},
 	{
 		type = "item",

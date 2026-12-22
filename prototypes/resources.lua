@@ -1,3 +1,4 @@
+require("__base__/prototypes/factoriopedia-util");
 local resource_autoplace = require("resource-autoplace");
 local tile_sounds = require("__base__.prototypes.tile.tile-sounds")
 
@@ -85,7 +86,7 @@ if cc_settings.cc_resource_sodium_chloride then
 			walking_sound = tile_sounds.walking.ore,
 			driving_sound = tile_sounds.driving.stone,
 			mining_visualisation_tint = {r = 0.96, g = 0.96, b = 0.96, a = 1.000},
---			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
+			factoriopedia_simulation = {init = make_resource("cc-sodium-chloride")},
 		},
 		{
 			starting_area = false,
@@ -107,7 +108,7 @@ if cc_settings.cc_resource_aluminium_ore then
 			walking_sound = tile_sounds.walking.ore,
 			driving_sound = tile_sounds.driving.stone,
 			mining_visualisation_tint = {r = 0.96, g = 0.96, b = 0.96, a = 1.000},
---			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
+			factoriopedia_simulation = {init = make_resource("cc-aluminium-ore")},
 		},
 		{
 			starting_area = false,
@@ -129,7 +130,7 @@ if cc_settings.cc_resource_titanium_ore then
 			walking_sound = tile_sounds.walking.ore,
 			driving_sound = tile_sounds.driving.stone,
 			mining_visualisation_tint = {r = 0.96, g = 0.96, b = 0.96, a = 1.000},
---			factoriopedia_simulation = simulations.factoriopedia_iron_ore,
+			factoriopedia_simulation = {init = make_resource("cc-titanium-ore")},
 		},
 		{
 			starting_area = false,
